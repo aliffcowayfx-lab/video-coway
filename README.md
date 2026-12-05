@@ -1,5 +1,8 @@
 # Video Kerusi Urut Coway — "Cerita Ayah"
 
+> Another video in this repo: [`penapis-air/`](penapis-air/README.md), the whiteboard-style
+> "Jom Tukar" water filter video.
+
 A 60-second vertical (9:16, 1080×1920, 30 fps) animated video for TikTok, Reels and Shorts,
 built entirely from `assets/voiceover.mp3` and `assets/kerusi-urut-coway.jpg`.
 
