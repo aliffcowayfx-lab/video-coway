@@ -20,7 +20,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 PROJ = os.path.dirname(HERE)
 FONTS = os.path.join(os.path.dirname(PROJ), "video", "fonts")
 W, H, FPS = 1080, 1920, 30
-DUR = 93.0
+DUR = 96.0
 NFRAMES = int(round(DUR * FPS))
 CX = W / 2
 
@@ -1465,46 +1465,105 @@ def s_ingat(c, t):  # 75.44 - 84.4  "Ingat... pengorbanan seorang ibu ... sediki
     c.restore()
 
 
-def s_akhir(c, t):  # 84.4 - 93  "Coway. Lebih bersih, lebih mudah, lebih selesa. Kerana Mak layak untuk bahagia"
+def chat_icon(c, x, y, s, colr=INK, dots=WHITE):
+    rrect(c, x - 0.5 * s, y - 0.38 * s, s, 0.72 * s, 0.22 * s, P(colr))
+    c.drawPath(skia.Path().moveTo(x - 0.28 * s, y + 0.3 * s).lineTo(x - 0.38 * s, y + 0.55 * s)
+               .lineTo(x - 0.02 * s, y + 0.32 * s).close(), P(colr))
+    for k in (-1, 0, 1):
+        c.drawCircle(x + k * 0.24 * s, y - 0.02 * s, 0.08 * s, P(dots))
+
+
+def phone_icon(c, x, y, s, colr=TEAL):
+    rrect(c, x - 0.3 * s, y - 0.5 * s, 0.6 * s, s, 0.12 * s, P(colr))
+    rrect(c, x - 0.22 * s, y - 0.38 * s, 0.44 * s, 0.7 * s, 0.05 * s, P("#0B3B44"))
+    c.drawCircle(x, y + 0.42 * s, 0.05 * s, P("#0B3B44"))
+
+
+CONTACT_T = 90.5
+HANDLE = "@epyxcoway"
+PHONE = "011-5110 9343"
+
+
+def s_akhir(c, t):  # 84.4 - end  "Coway. Lebih bersih ... Kerana Mak layak untuk bahagia" + contact card
     e = env(t)
     rays(c, CX, 640, 22, 1300, t * 14, "#5FF0E0", 0.3 + 0.2 * e)
     title(c, "COWAY", 170, 170, WHITE, 84.66, t, glow=TEAL)
-    washer(c, CX, 610, 640 * pop(t, 84.5, 0.5) * (1 + 0.012 * math.sin(t * 2)), "side", glow="#5FF0E0",
-           glow_a=0.55 + 0.25 * e)
-    items = [(85.41, "BERSIH"), (86.08, "MUDAH"), (87.02, "SELESA")]
-    for i, (t0, w) in enumerate(items):
-        x = 200 + i * 340
-        sc = pop(t, t0, 0.4)
-        act = t0 <= t < (items[i + 1][0] if i < 2 else 87.9)
-        pill(c, x, 1050, 310, 150, YELLOW if act else "#0B3B44", 1, sc, border=YELLOW)
-        if sc > 0.01:
-            c.save()
-            c.translate(x, 1050)
-            c.scale(sc, sc)
-            text(c, "LEBIH", 0, -36, 40, INK if act else "#BFE9E5", "black")
-            text(c, w, 0, 22, 70, INK if act else WHITE, "anton")
+    shrink = eio(prog(t, CONTACT_T, 0.6))
+    washer(c, CX, lerp(610, 560, shrink),
+           640 * lerp(1.0, 0.82, shrink) * pop(t, 84.5, 0.5) * (1 + 0.012 * math.sin(t * 2)), "side",
+           glow="#5FF0E0", glow_a=0.55 + 0.25 * e)
+    out = eo(prog(t, CONTACT_T, 0.35))  # slogan block gives way to the contact card
+    if out < 0.999:
+        layer = out > 0.001
+        if layer:
+            c.saveLayerAlpha(None, int((1 - out) * 255))
+        items = [(85.41, "BERSIH"), (86.08, "MUDAH"), (87.02, "SELESA")]
+        for i, (t0, w) in enumerate(items):
+            x = 200 + i * 340
+            sc = pop(t, t0, 0.4)
+            act = t0 <= t < (items[i + 1][0] if i < 2 else 87.9)
+            pill(c, x, 1050, 310, 150, YELLOW if act else "#0B3B44", 1, sc, border=YELLOW)
+            if sc > 0.01:
+                c.save()
+                c.translate(x, 1050)
+                c.scale(sc, sc)
+                text(c, "LEBIH", 0, -36, 40, INK if act else "#BFE9E5", "black")
+                text(c, w, 0, 22, 70, INK if act else WHITE, "anton")
+                c.restore()
+        if t >= 87.9:
+            text(c, "KERANA MAK", CX, 1290, 100 * pop(t, 87.9), WHITE, "anton", stroke=12, shadow=1)
+            text(c, "LAYAK UNTUK BAHAGIA", CX, 1420, 104 * pop(t, 88.92), YELLOW, "anton", stroke=12, shadow=1,
+                 glow=GOLD)
+            heart(c, CX + 430, 1290, 44 * pop(t, 89.87), PINK, 1, glow=True)
+        if layer:
             c.restore()
-    if t >= 87.9:
-        text(c, "KERANA MAK", CX, 1290, 100 * pop(t, 87.9), WHITE, "anton", stroke=12, shadow=1)
-        text(c, "LAYAK UNTUK BAHAGIA", CX, 1420, 104 * pop(t, 88.92), YELLOW, "anton", stroke=12, shadow=1, glow=GOLD)
-        heart(c, CX + 430, 1290, 44 * pop(t, 89.87), PINK, 1, glow=True)
-        float_hearts(c, CX, 1200, 420, t, 89.9, n=8, size=36)
-    if t >= 90.6:  # call to action
-        sc = pop(t, 90.6, 0.4)
-        pill(c, CX, 1640, 700, 130, WHITE, 1, sc)
-        if sc > 0.01:
-            c.save()
-            c.translate(CX, 1640)
-            c.scale(sc, sc)
-            rrect(c, -280, -26, 64, 48, 14, P(INK))
-            c.drawPath(skia.Path().moveTo(-264, 18).lineTo(-272, 34).lineTo(-248, 20).close(), P(INK))
-            for k in (-1, 0, 1):
-                c.drawCircle(-248 + k * 15, -2, 5, P(WHITE))
-            text(c, "DM SAYA SEKARANG", 40, 0, 62, INK, "anton")
-            c.restore()
-        if t >= 91.1:
-            k = prog(t, 91.1, 0.6)
-            c.drawCircle(CX + 160, 1650, 30 + 140 * eo(k), P(WHITE, 0.5 * (1 - k), stroke=8))
+    float_hearts(c, CX, 1200, 420, t, 89.9, n=8, size=36)
+    if t < CONTACT_T:
+        return
+    # contact card
+    cs = pop(t, CONTACT_T + 0.1, 0.45)
+    card(c, CX, 1270, 900, 560, 1, cs, bg="#062A30", bg_a=0.85, border=TEAL, border_a=0.9)
+    if cs <= 0.01:
+        return
+    c.save()
+    c.translate(CX, 1270)
+    c.scale(cs, cs)
+    hs = pop(t, CONTACT_T + 0.3, 0.4)
+    pill(c, 0, -170, 640, 130, YELLOW, 1, hs)
+    if hs > 0.01:
+        c.save()
+        c.translate(0, -170)
+        c.scale(hs, hs)
+        chat_icon(c, -235, -4, 70)
+        text(c, "DM SAYA SEKARANG", 40, 0, 62, INK, "anton")
+        c.restore()
+    s1 = pop(t, CONTACT_T + 0.6, 0.4)
+    if s1 > 0.01:
+        c.save()
+        c.translate(0, 5)
+        c.scale(s1, s1)
+        f = font("black", 76)
+        wdt = f.measureText(HANDLE)
+        c.drawCircle(-wdt / 2 - 55, 0, 38, P(TEAL))
+        text(c, "@", -wdt / 2 - 55, -3, 52, "#062A30", "black")
+        text(c, HANDLE, 25, 0, 76, WHITE, "black", stroke=8, shadow=1)
+        c.restore()
+    s2 = pop(t, CONTACT_T + 0.9, 0.4)
+    if s2 > 0.01:
+        c.save()
+        c.translate(0, 145)
+        c.scale(s2, s2)
+        f = font("anton", 96)
+        wdt = f.measureText(PHONE)
+        phone_icon(c, -wdt / 2 - 50, 0, 80)
+        text(c, PHONE, 25, 0, 96, YELLOW, "anton", stroke=10, shadow=1, glow=GOLD)
+        c.restore()
+    c.restore()
+    tk = CONTACT_T + 1.5  # tap ripple on the DM button, repeating
+    if t >= tk:
+        k = ((t - tk) % 1.6) / 1.0
+        if k <= 1:
+            c.drawCircle(CX + 200, 1110, 30 + 140 * eo(k), P(WHITE, 0.5 * (1 - k), stroke=8))
 
 
 SCENES = [

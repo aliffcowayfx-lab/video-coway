@@ -13,7 +13,7 @@ import numpy as np
 HERE = os.path.dirname(os.path.abspath(__file__))
 PROJ = os.path.dirname(HERE)
 SR = 44100
-DUR = 93.0
+DUR = 96.0
 N = int(SR * DUR)
 rng = np.random.default_rng(1)
 
@@ -175,6 +175,10 @@ def music():
     for m in (48, 55, 60, 64, 67):                    # final ringing chord
         place(out, pad_note(nfreq(m), 2.6), 90.4, 0.1)
         place(out, pluck(nfreq(m + 12), 2.4), 90.3, 0.12)
+    for m in (48, 52, 55, 60):                        # soft bed under the contact card
+        place(out, pad_note(nfreq(m), 5.6), 92.2, 0.08)
+    for i, m in enumerate((72, 76, 79, 84, 79, 76, 72, 67)):
+        place(out, pluck(nfreq(m), 1.2), 92.4 + i * 0.4, 0.06)
     return lowpass(out, 6000)
 
 
@@ -185,14 +189,14 @@ POPS = [0.6, 0.74, 1.74, 1.89, 2.04, 4.04, 4.62, 6.08, 9.68, 9.86, 13.42, 13.76,
         26.8, 28.19, 29.06, 30.92, 34.14, 36.05, 36.4, 39.06, 42.34, 42.82, 43.24, 44.74, 45.4, 46.64, 49.58,
         50.36, 51.52, 55.4, 57.48, 58.62, 59.04, 59.86, 61.22, 62.1, 62.39, 62.66, 63.6, 64.4, 65.7, 66.9,
         68.18, 69.56, 70.89, 71.72, 73.0, 75.44, 76.1, 78.44, 79.12, 82.46, 83.0, 85.41, 86.08, 87.02, 87.9,
-        88.92, 90.6]
+        88.92, 90.6, 90.8, 91.1, 91.4]
 TICKS = [15.98 + i * 0.25 for i in range(13)] + [28.19 + i * 0.06 for i in range(4)] \
     + [37.42 + i * 0.07 for i in range(9)]
 CHIMES = [71.14, 71.97, 73.25]
 HEART = [6.08, 53.6, 54.2]
 SHIMMER = [(12.2, 84), (27.34, 79), (38.74, 84), (41.56, 79), (47.86, 84), (56.48, 79), (81.86, 84), (89.87, 79)]
 BUBBLES = [44.74 + i * 0.11 for i in range(10)]
-TAPS = [91.1]
+TAPS = [92.0, 93.6, 95.2]
 
 
 def sfx():

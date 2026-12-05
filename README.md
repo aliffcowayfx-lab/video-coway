@@ -32,4 +32,4 @@ Preview one frame: `python3 video/render.py --still 30.9 frame.png`.
 Fonts: Anton and Poppins (SIL Open Font License, from Google Fonts).
 
 ---
-**Video kedua:** [`mesin-basuh/`](mesin-basuh/README.md) — "Hadiah untuk Mak", mesin basuh & pengering Coway (93 s).
+**Video kedua:** [`mesin-basuh/`](mesin-basuh/README.md) — "Hadiah untuk Mak", mesin basuh & pengering Coway (96 s).

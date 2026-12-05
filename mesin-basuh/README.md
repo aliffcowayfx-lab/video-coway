@@ -1,6 +1,6 @@
 # Video Mesin Basuh & Pengering Coway — "Hadiah untuk Mak"
 
-A 93-second vertical (9:16, 1080×1920, 30 fps) animated story video for TikTok, Reels and Shorts,
+A 96-second vertical (9:16, 1080×1920, 30 fps) animated story video for TikTok, Reels and Shorts,
 built entirely from `assets/voiceover.mp3` and the two product photos in `assets/`.
 
 ## Output
@@ -27,7 +27,7 @@ built entirely from `assets/voiceover.mp3` and the two product photos in `assets
 12. **Pilihan model** — Washer 12KG · Washer + Dryer 12KG + 9KG · Washer + Dryer 10KG + 6KG
 13. **Pemasangan percuma · Waranti rasmi · Servis dipercayai** — checklist
 14. **Ingat…** — a balance: a mother's sacrifice vs. a small gift of comfort
-15. **Lebih bersih · Lebih mudah · Lebih selesa — Kerana Mak layak untuk bahagia** + "DM saya sekarang"
+15. **Lebih bersih · Lebih mudah · Lebih selesa — Kerana Mak layak untuk bahagia** + contact card: "DM saya sekarang", @epyxcoway, 011-5110 9343 (`HANDLE` / `PHONE` in `video/render.py`)
 
 ## How it is made
 - **Captions** (`video/captions.json`): the voiceover was transcribed with Whisper (large-v3) for the
