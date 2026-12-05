@@ -664,7 +664,9 @@ def s_abang(c, t):  # 10.5 - 13.45
     if t >= 11.9:
         wk = eo(prog(t, 11.95, 1.15))
         x = -200 + (CX + 200) * wk
-        person(c, x, 1180, 1.5, body=TEAL, walk=t * 9 if wk < 0.98 else None)
+        sl = eio(prog(t, 13.45, 0.45))  # same slide as s_ayah, so the cross-fade lines up
+        x += (300 - CX) * sl
+        person(c, x, 1180, 1.5 - 0.2 * sl, body=TEAL, walk=t * 9 if wk < 0.98 else None)
         ts = pop(t, 12.22, 0.4)
         if ts > 0:
             c.save()
@@ -678,8 +680,8 @@ def s_abang(c, t):  # 10.5 - 13.45
 
 def s_ayah(c, t):  # 13.45 - 20.55
     night = eio(prog(t, 15.95, 0.6))
-    ax = 300
-    person(c, ax, 1180, 1.3, body=TEAL, alpha=1 - night)
+    sl = eio(prog(t, 13.45, 0.45))
+    person(c, CX + (300 - CX) * sl, 1180, 1.5 - 0.2 * sl, body=TEAL, alpha=1 - night)
     bs = pop(t, 13.62, 0.4) * (1 - night)
     if bs > 0.01:
         c.save()
