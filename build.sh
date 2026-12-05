@@ -14,7 +14,8 @@ mux() {  # $1 audio wav, $2 output
 }
 mux output/_mix.wav output/kerusi-urut-cerita-ayah.mp4              # voice + music + SFX
 mux output/_voice.wav output/kerusi-urut-cerita-ayah_suara-sahaja.mp4  # voice only
-# cover image
+python3 video/thumbnail.py   # designed TikTok cover
+# cover image (plain frame from the video)
 ff -ss 30.9 -i output/kerusi-urut-cerita-ayah.mp4 -frames:v 1 -q:v 2 output/cover.jpg
 rm -f output/_video_only.mp4 output/_video_enc.mp4 output/_mix.wav output/_voice.wav
 ls -lh output/

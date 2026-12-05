@@ -8,7 +8,8 @@ built entirely from `assets/voiceover.mp3` and `assets/kerusi-urut-coway.jpg`.
 |---|---|
 | `output/kerusi-urut-cerita-ayah.mp4` | Final video: voice + music + sound effects |
 | `output/kerusi-urut-cerita-ayah_suara-sahaja.mp4` | Same video, voice only (add your own trending sound in the app) |
-| `output/cover.jpg` | Cover / thumbnail frame |
+| `output/thumbnail-tiktok.jpg` | Designed TikTok cover (key text inside the 3:4 profile-grid crop) |
+| `output/cover.jpg` | Plain frame from the video |
 
 ## How it is made
 - **Captions** (`video/captions.json`): the voiceover was transcribed with Whisper to get
