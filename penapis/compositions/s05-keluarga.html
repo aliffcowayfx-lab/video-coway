@@ -1,0 +1,47 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; background: linear-gradient(180deg, #fff4e4 0%, #ffe1c2 100%); }
+    #k-l1 { position: absolute; left: 0; top: 330px; width: 1080px; text-align: center; font: 800 40px/1 "Montserrat", sans-serif; color: #6e5236; }
+    #k-l2 { position: absolute; left: 0; top: 400px; width: 1080px; text-align: center; font: 900 92px/1 "Montserrat", sans-serif; color: var(--navy); }
+    #k-l2 span { display: inline-block; }
+    #k-l2 .hi { color: #d92f36; }
+    #k-house { position: absolute; left: 290px; top: 560px; width: 500px; height: 440px; }
+    #k-roof { position: absolute; left: 0; top: 0; width: 500px; height: 190px; background: var(--coral);
+      clip-path: polygon(50% 0, 100% 100%, 0 100%); }
+    #k-wall { position: absolute; left: 50px; top: 186px; width: 400px; height: 254px; background: #fff; border-radius: 0 0 26px 26px;
+      box-shadow: 0 20px 40px rgba(138,106,74,.2); }
+    .k-f { position: absolute; bottom: 24px; }
+    .k-f .hd { border-radius: 50%; margin: 0 auto; }
+    .k-f .bd { border-radius: 40px 40px 10px 10px; margin-top: 6px; }
+    #k-heart { position: absolute; left: 470px; top: 640px; width: 140px; text-align: center; font: 900 110px/1 "Montserrat", sans-serif; color: var(--coral); opacity: 0; }
+  </style>
+  <div id="root" data-composition-id="s05-keluarga" data-width="1080" data-height="1920">
+    <div id="k-l1">MEREKA NAK SESUATU YANG</div>
+    <div id="k-l2"><span id="k-w1" class="hi">LEBIH</span> <span id="k-w2" class="hi">BAIK</span></div>
+    <div id="k-house">
+      <div id="k-roof"></div>
+      <div id="k-wall">
+        <div class="k-f" style="left:40px"><div class="hd" style="width:56px;height:56px;background:#0a2540"></div><div class="bd" style="width:80px;height:110px;background:#12385f"></div></div>
+        <div class="k-f" style="left:140px"><div class="hd" style="width:52px;height:52px;background:#0a2540"></div><div class="bd" style="width:76px;height:100px;background:#19b5e6"></div></div>
+        <div class="k-f" style="left:236px"><div class="hd" style="width:40px;height:40px;background:#0a2540"></div><div class="bd" style="width:56px;height:70px;background:#ffc23d"></div></div>
+        <div class="k-f" style="left:310px"><div class="hd" style="width:36px;height:36px;background:#0a2540"></div><div class="bd" style="width:50px;height:60px;background:#2fd68f"></div></div>
+      </div>
+    </div>
+    <div id="k-heart">♥</div>
+  </div>
+  <script>
+    const S = 25.85, T = (t) => +(t - S).toFixed(3);
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#k-l1", { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.2, ease: "power4.out" }, T(26.0));
+    tl.fromTo("#k-w1", { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 0.25, ease: "expo.out" }, T(28.4));
+    tl.fromTo("#k-w2", { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 0.25, ease: "expo.out" }, T(28.66));
+    tl.fromTo("#k-roof", { opacity: 0, y: -120 }, { opacity: 1, y: 0, duration: 0.4, ease: "back.out(1.5)" }, T(26.4));
+    tl.fromTo("#k-wall", { opacity: 0, scaleY: 0.2, transformOrigin: "50% 100%" }, { opacity: 1, scaleY: 1, duration: 0.4, ease: "expo.out" }, T(26.3));
+    tl.fromTo(".k-f", { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 0.3, ease: "back.out(1.8)", stagger: 0.07 }, T(26.9));
+    // "keluarga" 29.24
+    tl.fromTo("#k-heart", { opacity: 0, scale: 0.2 }, { opacity: 1, scale: 1, duration: 0.3, ease: "back.out(2.2)" }, T(29.2));
+    tl.fromTo("#k-house", { scale: 1 }, { scale: 1.06, duration: 0.12, ease: "power3.out" }, T(29.22));
+    tl.to(["#k-house", "#k-heart", "#k-l1", "#k-l2"], { opacity: 0, filter: "blur(10px)", duration: 0.15, ease: "power2.in" }, T(29.55));
+    window.__timelines["s05-keluarga"] = tl;
+  </script>
+</template>

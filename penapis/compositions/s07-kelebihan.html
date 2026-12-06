@@ -1,0 +1,40 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; background: linear-gradient(180deg, #f3f8fc 0%, #dcecf8 100%); }
+    #f-tag { position: absolute; left: 470px; top: 300px; padding: 10px 22px; border-radius: 999px; background: var(--navy);
+      font: 800 30px/1 "Montserrat", sans-serif; color: var(--gold); letter-spacing: .06em; opacity: 0; }
+    #f-prod-wrap { position: absolute; left: 110px; top: 330px; width: 360px; height: 600px; display: flex; align-items: center; justify-content: center; }
+    #f-prod { width: 340px; filter: drop-shadow(0 30px 40px rgba(10,37,64,.35)); }
+    .f-chip { position: absolute; left: 480px; width: 400px; height: 100px; border-radius: 26px; background: #fff;
+      box-shadow: 0 12px 30px rgba(10,37,64,.15); display: flex; align-items: center; gap: 16px; padding: 0 20px; opacity: 0; }
+    .f-chip .ic { flex: none; width: 60px; height: 60px; border-radius: 50%; background: var(--aqua); color: #fff;
+      font: 900 36px/60px "Montserrat", sans-serif; text-align: center; }
+    .f-chip .tx { font: 900 36px/1.05 "Montserrat", sans-serif; color: var(--navy); }
+    .f-chip .tx b { color: var(--aqua); }
+    #f-c4 .tx b { color: var(--coral); display: inline-block; }
+  </style>
+  <div id="root" data-composition-id="s07-kelebihan" data-width="1080" data-height="1920">
+    <div id="f-prod-wrap"><img id="f-prod" src="assets/hitam_cut.png" alt="Coway unit baharu" /></div>
+    <div id="f-tag">ANDA DAPAT</div>
+    <div id="f-c1" class="f-chip" style="top:380px"><div class="ic">✓</div><div class="tx">Teknologi<br /><b>terkini</b></div></div>
+    <div id="f-c2" class="f-chip" style="top:500px"><div class="ic">✓</div><div class="tx">Unit<br /><b>baharu</b></div></div>
+    <div id="f-c3" class="f-chip" style="top:620px"><div class="ic">✓</div><div class="tx">Penapis<br /><b>segar</b></div></div>
+    <div id="f-c4" class="f-chip" style="top:740px; width:380px"><div class="ic" style="background:var(--coral)">✓</div><div class="tx">Servis <b id="f-7">7</b><br />tahun lagi</div></div>
+  </div>
+  <script>
+    const S = 32.55, T = (t) => +(t - S).toFixed(3);
+    const tl = gsap.timeline({ paused: true });
+    // arrives out of the ring zoom: comes in large and settles
+    tl.fromTo("#f-prod-wrap", { scale: 1.6, opacity: 0, filter: "blur(12px)" }, { scale: 1, opacity: 1, filter: "blur(0px)", duration: 0.5, ease: "expo.out" }, 0);
+    tl.fromTo("#f-tag", { opacity: 0, x: 40 }, { opacity: 1, x: 0, duration: 0.25, ease: "expo.out" }, T(32.65));
+    [["#f-c1", 33.19], ["#f-c2", 34.20], ["#f-c3", 35.30], ["#f-c4", 36.58]].forEach(([id, t]) => {
+      tl.fromTo(id, { opacity: 0, x: 160 }, { opacity: 1, x: 0, duration: 0.35, ease: "expo.out" }, T(t) - 0.06);
+      tl.fromTo(id + " .ic", { scale: 0 }, { scale: 1, duration: 0.3, ease: "back.out(2.4)" }, T(t));
+    });
+    // "7" 37.41
+    tl.fromTo("#f-7", { scale: 1 }, { scale: 1.6, duration: 0.12, ease: "power3.out" }, T(37.41));
+    tl.to("#f-7", { scale: 1, duration: 0.3, ease: "back.out(2)" }, T(37.53));
+    tl.to(["#f-prod-wrap", ".f-chip", "#f-tag"], { opacity: 0, x: -120, filter: "blur(10px)", duration: 0.2, ease: "power3.in", stagger: 0.02 }, T(38.3));
+    window.__timelines["s07-kelebihan"] = tl;
+  </script>
+</template>

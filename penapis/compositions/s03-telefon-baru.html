@@ -1,0 +1,67 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; background: linear-gradient(180deg, #0f4c81 0%, #0a2540 100%); }
+    #p3-flood { position: absolute; inset: 0; background: radial-gradient(70% 45% at 50% 40%, rgba(25,181,230,.55), transparent 70%); }
+    #p3-lines { position: absolute; left: 0; top: 380px; width: 1080px; height: 640px; opacity: 0; }
+    #p3-lines div { position: absolute; height: 8px; border-radius: 4px; background: rgba(189,238,252,.7); }
+    #p3-label { position: absolute; left: 0; top: 320px; width: 1080px; text-align: center;
+      font: 900 64px/1 "Montserrat", sans-serif; color: #fff; }
+    #p3-label b { color: var(--aqua); }
+    #p3-phone-wrap { position: absolute; left: 380px; top: 430px; width: 300px; height: 600px; }
+    #p3-phone { position: absolute; inset: 0; border-radius: 46px; background: #111;
+      box-shadow: 0 0 80px rgba(25,181,230,.55), inset 0 0 0 5px #3b3f46; }
+    #p3-screen { position: absolute; left: 14px; top: 14px; right: 14px; bottom: 14px; border-radius: 36px;
+      background: linear-gradient(160deg, #19b5e6 0%, #7b5cff 55%, #ff5a8a 100%); overflow: hidden; }
+    #p3-island { position: absolute; left: 100px; top: 16px; width: 72px; height: 22px; border-radius: 11px; background: #000; }
+    #p3-ring { position: absolute; left: 380px; top: 580px; width: 300px; height: 300px; border-radius: 50%;
+      border: 10px solid var(--aqua); opacity: 0; }
+    .p3-star { position: absolute; width: 46px; height: 46px; background: var(--gold); opacity: 0;
+      clip-path: polygon(50% 0, 61% 39%, 100% 50%, 61% 61%, 50% 100%, 39% 61%, 0 50%, 39% 39%); }
+    #p3-aha { position: absolute; left: 0; top: 1000px; width: 1080px; text-align: center; opacity: 0;
+      font: 900 58px/1 "Montserrat", sans-serif; color: var(--gold); }
+    .p3-chip { position: absolute; padding: 16px 30px; border-radius: 22px; font: 900 52px/1 "Montserrat", sans-serif; opacity: 0; }
+    #p3-fast { left: 150px; top: 520px; background: var(--gold); color: var(--navy); }
+    #p3-best { left: 560px; top: 760px; background: var(--coral); color: #fff; }
+  </style>
+  <div id="root" data-composition-id="s03-telefon-baru" data-width="1080" data-height="1920">
+    <div id="p3-flood"></div>
+    <div id="p3-lines">
+      <div style="left:120px;top:40px;width:260px"></div><div style="left:60px;top:150px;width:340px"></div>
+      <div style="left:160px;top:280px;width:220px"></div><div style="left:90px;top:420px;width:300px"></div>
+      <div style="left:200px;top:560px;width:200px"></div>
+    </div>
+    <div id="p3-label">TELEFON <b>BARU</b></div>
+    <div id="p3-ring"></div>
+    <div id="p3-phone-wrap"><div id="p3-phone"><div id="p3-screen"><div id="p3-island"></div></div></div></div>
+    <div class="p3-star" style="left:300px;top:470px"></div><div class="p3-star" style="left:710px;top:450px"></div>
+    <div class="p3-star" style="left:740px;top:820px"></div><div class="p3-star" style="left:280px;top:860px"></div>
+    <div id="p3-aha">BARU SEDAR!</div>
+    <div id="p3-fast" class="p3-chip">LEBIH LAJU ⚡</div>
+    <div id="p3-best" class="p3-chip">LEBIH BEST!</div>
+  </div>
+  <script>
+    const S = 12.55, T = (t) => +(t - S).toFixed(3);
+    const tl = gsap.timeline({ paused: true });
+    // the new phone whips in from the right, matching the old one leaving left
+    tl.fromTo("#p3-phone-wrap", { x: 900, filter: "blur(14px)" }, { x: 0, filter: "blur(0px)", duration: 0.45, ease: "expo.out" }, 0);
+    tl.fromTo("#p3-label", { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.2, ease: "power4.out" }, 0.15);
+    tl.fromTo("#p3-flood", { opacity: 0.2 }, { opacity: 1, duration: 0.6, ease: "power2.inOut" }, T(13.6));
+    // "tukar" 13.73: glow ring bursts out of the phone
+    tl.fromTo("#p3-ring", { opacity: 0.9, scale: 0.5 }, { opacity: 0, scale: 2.4, duration: 0.7, ease: "power2.out" }, T(13.73));
+    // "baru sedar" 14.81: stars + line
+    tl.fromTo(".p3-star", { opacity: 0, scale: 0, rotation: -60 }, { opacity: 1, scale: 1, rotation: 0, duration: 0.35, ease: "back.out(2)", stagger: 0.05 }, T(14.78));
+    tl.fromTo("#p3-aha", { opacity: 0, scale: 0.6 }, { opacity: 1, scale: 1, duration: 0.3, ease: "back.out(1.8)" }, T(14.78));
+    tl.to(".p3-star", { opacity: 0, scale: 0.4, duration: 0.2, ease: "power2.in" }, T(16.2));
+    tl.to("#p3-aha", { opacity: 0, duration: 0.15 }, T(15.38));
+    // "Eh," 15.43: punch-in on the phone
+    tl.fromTo("#p3-phone-wrap", { scale: 1 }, { scale: 1.1, duration: 0.12, ease: "power4.out" }, T(15.43));
+    tl.to("#p3-phone-wrap", { scale: 1, x: 70, duration: 0.5, ease: "power2.inOut" }, T(16.6));
+    // "lebih laju" 17.19 / "lebih best" 17.99
+    tl.fromTo("#p3-lines", { opacity: 0, x: -200 }, { opacity: 1, x: 60, duration: 0.35, ease: "power3.out" }, T(17.1));
+    tl.fromTo("#p3-fast", { opacity: 0, x: -300, skewX: -20 }, { opacity: 1, x: 0, skewX: 0, duration: 0.3, ease: "expo.out" }, T(17.12));
+    tl.fromTo("#p3-best", { opacity: 0, scale: 0.3, rotation: -10 }, { opacity: 1, scale: 1, rotation: 4, duration: 0.3, ease: "back.out(2)" }, T(17.92));
+    // exit: blur swap
+    tl.to(["#p3-phone-wrap", "#p3-fast", "#p3-best", "#p3-lines", "#p3-label"], { opacity: 0, filter: "blur(10px)", duration: 0.16, ease: "power2.in" }, T(18.28));
+    window.__timelines["s03-telefon-baru"] = tl;
+  </script>
+</template>

@@ -1,0 +1,44 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; background: radial-gradient(80% 50% at 50% 45%, #183f69 0%, #0a2540 60%, #061829 100%); }
+    #t-pre { position: absolute; left: 0; top: 330px; width: 1080px; text-align: center; font: 900 54px/1 "Montserrat", sans-serif; color: #fff; }
+    #t-ring { position: absolute; left: 240px; top: 430px; width: 600px; height: 600px; }
+    #t-ring circle { fill: none; stroke: var(--gold); stroke-width: 18; stroke-linecap: round; }
+    #t-num { position: absolute; left: 240px; top: 560px; width: 600px; text-align: center;
+      font: 900 250px/1 "Montserrat", sans-serif; color: var(--gold); opacity: 0; letter-spacing: -.04em; }
+    #t-sub { position: absolute; left: 240px; top: 820px; width: 600px; text-align: center;
+      font: 800 44px/1 "Montserrat", sans-serif; color: #fff; letter-spacing: .12em; opacity: 0; }
+    .t-c { position: absolute; left: 530px; top: 720px; width: 18px; height: 30px; border-radius: 4px; opacity: 0; }
+  </style>
+  <div id="root" data-composition-id="s06-20-tahun" data-width="1080" data-height="1920">
+    <div id="t-pre">ULANG TAHUN COWAY</div>
+    <svg id="t-ring" viewBox="0 0 600 600"><circle id="t-circle" cx="300" cy="300" r="270" pathLength="100" stroke-dasharray="100" stroke-dashoffset="100" transform="rotate(-90 300 300)"/></svg>
+    <div id="t-num">20</div>
+    <div id="t-sub">TAHUN</div>
+    <div id="t-confetti"></div>
+  </div>
+  <script>
+    const S = 29.70, T = (t) => +(t - S).toFixed(3);
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#t-pre", { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.2, ease: "power4.out" }, T(30.85));
+    // ring draws through "sempena ulang tahun Coway"
+    tl.fromTo("#t-circle", { attr: { "stroke-dashoffset": 100 } }, { attr: { "stroke-dashoffset": 0 }, duration: 1.6, ease: "power2.inOut" }, T(30.0));
+    // "ke-20" 32.18: number slams, confetti
+    tl.fromTo("#t-num", { opacity: 0, scale: 2.2 }, { opacity: 1, scale: 1, duration: 0.2, ease: "power4.in" }, T(31.98));
+    tl.fromTo("#t-sub", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.2, ease: "expo.out" }, T(31.98));
+    const box = document.getElementById("t-confetti");
+    const cols = ["#ffc23d", "#19b5e6", "#ff5a5f", "#2fd68f", "#ffffff"];
+    for (let i = 0; i < 28; i++) {
+      const c = document.createElement("div");
+      c.className = "t-c"; c.id = "t-c" + i; c.style.background = cols[i % 5];
+      box.appendChild(c);
+      const a = (i / 28) * Math.PI * 2 + (i % 3) * 0.2, r = 300 + (i * 37) % 180;
+      tl.fromTo(c, { opacity: 1, x: 0, y: 0, rotation: 0, scale: 0 },
+        { opacity: 0, x: Math.cos(a) * r, y: Math.sin(a) * r + 160, rotation: 360 + i * 25, scale: 1, duration: 0.9, ease: "power2.out" }, T(32.2) + (i % 4) * 0.015);
+    }
+    // exit: zoom through the ring into the next scene
+    tl.to(["#t-ring", "#t-num", "#t-sub"], { scale: 4, opacity: 0, duration: 0.3, ease: "power3.in" }, T(32.42));
+    tl.to("#t-pre", { opacity: 0, duration: 0.12 }, T(32.44));
+    window.__timelines["s06-20-tahun"] = tl;
+  </script>
+</template>

@@ -1,0 +1,49 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; background: #0a2540; }
+    #c-left { position: absolute; left: 0; top: 0; width: 540px; height: 1920px; background: linear-gradient(180deg, #ffffff, #e9f1f8); }
+    #c-right { position: absolute; left: 540px; top: 0; width: 540px; height: 1920px; background: linear-gradient(180deg, #2a2f36, #0e1013); }
+    #c-q { position: absolute; left: 170px; top: 300px; width: 700px; padding: 20px 0; border-radius: 30px; background: var(--gold); text-align: center;
+      font: 900 46px/1.05 "Montserrat", sans-serif; color: var(--navy); opacity: 0; }
+    #c-pw { position: absolute; left: 150px; top: 450px; width: 330px; height: 520px; display: flex; align-items: flex-end; justify-content: center; }
+    #c-p { width: 310px; filter: drop-shadow(0 24px 30px rgba(10,37,64,.25)); }
+    #c-hw { position: absolute; left: 570px; top: 450px; width: 330px; height: 520px; display: flex; align-items: flex-end; justify-content: center; }
+    #c-h { width: 310px; filter: drop-shadow(0 24px 30px rgba(0,0,0,.6)); }
+    .c-lbl { position: absolute; top: 990px; width: 330px; text-align: center; font: 900 60px/1 "Montserrat", sans-serif; opacity: 0; }
+    #c-pl { left: 150px; color: var(--navy); }
+    #c-hl { left: 570px; color: #fff; }
+    #c-vs { position: absolute; left: 480px; top: 640px; width: 120px; height: 120px; border-radius: 50%; background: var(--coral);
+      font: 900 50px/120px "Montserrat", sans-serif; color: #fff; text-align: center; opacity: 0; box-shadow: 0 10px 30px rgba(0,0,0,.35); }
+  </style>
+  <div id="root" data-composition-id="s10-pilihan" data-width="1080" data-height="1920">
+    <div id="c-left"></div><div id="c-right"></div>
+    <div id="c-pw"><img id="c-p" src="assets/putih_cut.png" alt="Coway putih" /></div>
+    <div id="c-hw"><img id="c-h" src="assets/hitam_cut.png" alt="Coway hitam" /></div>
+    <div id="c-q">TINGGAL SATU SOALAN...</div>
+    <div id="c-vs">VS</div>
+    <div id="c-pl" class="c-lbl">PUTIH</div>
+    <div id="c-hl" class="c-lbl">HITAM</div>
+  </div>
+  <script>
+    const S = 48.55, T = (t) => +(t - S).toFixed(3);
+    const tl = gsap.timeline({ paused: true });
+    // the two halves slide in from their sides
+    tl.fromTo("#c-left", { x: -540 }, { x: 0, duration: 0.45, ease: "expo.out" }, 0);
+    tl.fromTo("#c-right", { x: 540 }, { x: 0, duration: 0.45, ease: "expo.out" }, 0.05);
+    tl.fromTo("#c-pw", { opacity: 0, y: 120 }, { opacity: 0.35, y: 0, duration: 0.5, ease: "expo.out" }, 0.2);
+    tl.fromTo("#c-hw", { opacity: 0, y: 120 }, { opacity: 0.35, y: 0, duration: 0.5, ease: "expo.out" }, 0.28);
+    tl.fromTo("#c-q", { opacity: 0, scale: 0.7 }, { opacity: 1, scale: 1, duration: 0.3, ease: "back.out(1.7)" }, T(48.75));
+    tl.to("#c-q", { opacity: 0, scale: 0.9, duration: 0.15 }, T(50.3));
+    // "Anda suka warna putih" 51.19
+    tl.to("#c-pw", { opacity: 1, scale: 1.08, duration: 0.3, ease: "back.out(1.6)" }, T(51.12));
+    tl.fromTo("#c-pl", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.25, ease: "expo.out" }, T(51.15));
+    // "atau" 51.67
+    tl.fromTo("#c-vs", { opacity: 0, scale: 0, rotation: -90 }, { opacity: 1, scale: 1, rotation: 0, duration: 0.3, ease: "back.out(2)" }, T(51.6));
+    // "hitam?" 51.95
+    tl.to("#c-pw", { scale: 1, duration: 0.25, ease: "power2.out" }, T(51.9));
+    tl.to("#c-hw", { opacity: 1, scale: 1.08, duration: 0.3, ease: "back.out(1.6)" }, T(51.88));
+    tl.fromTo("#c-hl", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.25, ease: "expo.out" }, T(51.92));
+    tl.to(["#c-pw", "#c-hw", "#c-vs", ".c-lbl"], { opacity: 0, y: -80, filter: "blur(10px)", duration: 0.18, ease: "power3.in" }, T(52.38));
+    window.__timelines["s10-pilihan"] = tl;
+  </script>
+</template>

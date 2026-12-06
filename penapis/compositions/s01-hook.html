@@ -1,0 +1,55 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden;
+      background: radial-gradient(120% 70% at 50% 42%, #164d80 0%, #0a2540 62%, #061829 100%); }
+    #h-rays { position: absolute; left: 90px; top: 250px; width: 900px; height: 900px; border-radius: 50%;
+      background: repeating-conic-gradient(rgba(25,181,230,.16) 0deg 8deg, transparent 8deg 20deg); }
+    #h-pill { position: absolute; left: 0; top: 300px; width: 1080px; display: flex; justify-content: center; }
+    #h-pill span { font: 800 34px "Montserrat", sans-serif; color: var(--navy); background: var(--aqua);
+      padding: 12px 30px; border-radius: 999px; letter-spacing: .04em; }
+    #h-title { position: absolute; left: 0; top: 368px; width: 1080px; text-align: center;
+      font: 900 112px/1 "Montserrat", sans-serif; color: #fff; letter-spacing: -.02em; }
+    #h-title b { color: var(--aqua); }
+    #h-prod-wrap { position: absolute; left: 340px; top: 500px; width: 400px; height: 560px;
+      display: flex; align-items: flex-end; justify-content: center; }
+    #h-glow { position: absolute; left: 260px; top: 960px; width: 560px; height: 90px; border-radius: 50%;
+      background: radial-gradient(closest-side, rgba(25,181,230,.65), transparent); }
+    #h-prod { height: 540px; filter: drop-shadow(0 30px 40px rgba(0,0,0,.45)); }
+    #h-stamp { position: absolute; left: 560px; top: 640px; padding: 14px 26px; border: 8px solid var(--gold);
+      border-radius: 18px; font: 900 64px/1 "Montserrat", sans-serif; color: var(--gold); letter-spacing: .02em;
+      background: rgba(10,37,64,.78); opacity: 0; }
+    #h-up { position: absolute; left: 130px; top: 820px; width: 300px; display: flex; flex-direction: column;
+      align-items: center; opacity: 0; }
+    #h-up .arrow { width: 0; height: 0; border-left: 70px solid transparent; border-right: 70px solid transparent;
+      border-bottom: 90px solid var(--gold); }
+    #h-up .stem { width: 60px; height: 70px; background: var(--gold); border-radius: 0 0 10px 10px; }
+    #h-up .lbl { margin-top: 14px; font: 900 50px/1 "Montserrat", sans-serif; color: #fff; text-align: center; }
+  </style>
+  <div id="root" data-composition-id="s01-hook" data-width="1080" data-height="1920">
+    <div id="h-rays"></div>
+    <div id="h-pill"><span>KHAS UNTUK PENGGUNA</span></div>
+    <div id="h-title">COWAY <b>NEO</b>?</div>
+    <div id="h-glow"></div>
+    <div id="h-prod-wrap"><img id="h-prod" src="assets/neo_cut.png" alt="Coway Neo" /></div>
+    <div id="h-stamp">TERPILIH ✓</div>
+    <div id="h-up"><div class="arrow"></div><div class="stem"></div><div class="lbl">NAIK<br />TARAF</div></div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    // frame 0 is the thumbnail: title, pill and product already on screen
+    tl.fromTo("#h-rays", { rotation: 0, scale: 1 }, { rotation: 40, duration: 3.1, ease: "none" }, 0);
+    tl.fromTo("#h-prod", { scale: 1.12, y: 0 }, { scale: 1, duration: 0.7, ease: "expo.out" }, 0);
+    tl.fromTo("#h-title", { scale: 1.06, opacity: 0.9 }, { scale: 1, opacity: 1, duration: 0.45, ease: "expo.out" }, 0);
+    // "terpilih" 1.32: stamp slams
+    tl.fromTo("#h-stamp", { opacity: 0, scale: 2.4, rotation: -4 }, { opacity: 1, scale: 1, rotation: -12, duration: 0.22, ease: "power4.in" }, 1.12);
+    tl.fromTo("#h-prod-wrap", { x: 0 }, { x: -10, duration: 0.05, yoyo: true, repeat: 3, ease: "none" }, 1.34);
+    // "naik taraf" 2.48: arrow shoots up, product lifts with glow
+    tl.fromTo("#h-up", { opacity: 0, y: 120 }, { opacity: 1, y: 0, duration: 0.35, ease: "back.out(1.6)" }, 2.4);
+    tl.to("#h-prod", { y: -40, duration: 0.4, ease: "power3.out" }, 2.45);
+    tl.fromTo("#h-glow", { opacity: 0.6, scaleX: 1 }, { opacity: 1, scaleX: 1.3, duration: 0.4, ease: "power2.out" }, 2.45);
+    // exit: whip up into the next scene
+    tl.to(["#h-pill", "#h-title", "#h-prod-wrap", "#h-stamp", "#h-up", "#h-glow"],
+      { y: "-=260", opacity: 0, filter: "blur(10px)", duration: 0.2, ease: "power3.in" }, 2.9);
+    window.__timelines["s01-hook"] = tl;
+  </script>
+</template>

@@ -1,0 +1,48 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; background: radial-gradient(90% 55% at 50% 40%, #183f69 0%, #0a2540 60%, #061829 100%); }
+    #o-badge { position: absolute; left: 160px; top: 340px; width: 760px; padding: 26px 0; border-radius: 30px; background: var(--coral); text-align: center;
+      font: 900 84px/1 "Montserrat", sans-serif; color: #fff; letter-spacing: -.01em; opacity: 0; box-shadow: 0 20px 50px rgba(255,90,95,.35); }
+    #o-clock { position: absolute; left: 440px; top: 650px; width: 200px; height: 200px; border-radius: 50%; border: 12px solid #fff; opacity: 0; }
+    #o-hand { position: absolute; left: 82px; top: 18px; width: 12px; height: 76px; border-radius: 6px; background: var(--gold); transform-origin: 50% 100%; }
+    #o-bar { position: absolute; left: 190px; top: 900px; width: 700px; height: 34px; border-radius: 17px; background: rgba(255,255,255,.18); overflow: hidden; opacity: 0; }
+    #o-fill { position: absolute; left: 0; top: 0; width: 700px; height: 34px; border-radius: 17px; background: linear-gradient(90deg, var(--coral), var(--gold)); transform-origin: 0 50%; }
+    #o-bar-l { position: absolute; left: 120px; top: 960px; width: 660px; text-align: center; font: 800 32px/1 "Montserrat", sans-serif; color: rgba(255,255,255,.85); opacity: 0; }
+    #o-end { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; opacity: 0; }
+    #o-units { position: absolute; left: 230px; top: 330px; width: 620px; height: 440px; display: flex; align-items: flex-end; justify-content: center; gap: 30px; }
+    #o-units img { height: 420px; filter: drop-shadow(0 24px 30px rgba(0,0,0,.45)); }
+    #o-name { position: absolute; left: 0; top: 800px; width: 1080px; text-align: center; font: 900 92px/1 "Montserrat", sans-serif; color: #fff; letter-spacing: -.01em; }
+    #o-name span { display: inline-block; }
+    #o-name .c { color: var(--aqua); }
+    #o-sub { position: absolute; left: 0; top: 910px; width: 1080px; text-align: center; font: 800 36px/1.2 "Montserrat", sans-serif; color: var(--gold); }
+  </style>
+  <div id="root" data-composition-id="s11-tawaran" data-width="1080" data-height="1920">
+    <div id="o-badge">TAWARAN TERHAD</div>
+    <div id="o-clock"><div id="o-hand"></div></div>
+    <div id="o-bar"><div id="o-fill"></div></div>
+    <div id="o-bar-l">jangan tunggu sampai terlepas</div>
+    <div id="o-end">
+      <div id="o-units"><img src="assets/putih_cut.png" alt="Coway putih" /><img src="assets/hitam_cut.png" alt="Coway hitam" /></div>
+      <div id="o-name"><span>EPPY</span> <span class="c">COWAY</span></div>
+      <div id="o-sub">Program Naik Taraf Neo · Ulang Tahun ke-20</div>
+    </div>
+  </div>
+  <script>
+    const S = 52.55, T = (t) => +(t - S).toFixed(3);
+    const tl = gsap.timeline({ paused: true });
+    // "terhad" 53.38: badge slams
+    tl.fromTo("#o-badge", { opacity: 0, scale: 1.8, rotation: 3 }, { opacity: 1, scale: 1, rotation: -2, duration: 0.22, ease: "power4.in" }, T(53.16));
+    tl.fromTo("#o-clock", { opacity: 0, scale: 0.5 }, { opacity: 1, scale: 1, duration: 0.35, ease: "back.out(1.8)" }, T(52.7));
+    tl.fromTo("#o-hand", { rotation: 0 }, { rotation: 720, duration: 2.8, ease: "none" }, T(52.7));
+    // "jangan tunggu sampai terlepas": the bar drains
+    tl.fromTo(["#o-bar", "#o-bar-l"], { opacity: 0 }, { opacity: 1, duration: 0.2 }, T(53.8));
+    tl.fromTo("#o-fill", { scaleX: 1 }, { scaleX: 0.04, duration: 1.6, ease: "power1.in" }, T(53.9));
+    // "Saya Eppy Coway" 55.77: end card
+    tl.to(["#o-badge", "#o-clock", "#o-bar", "#o-bar-l"], { opacity: 0, y: -60, filter: "blur(10px)", duration: 0.2, ease: "power3.in" }, T(55.55));
+    tl.fromTo("#o-end", { opacity: 0 }, { opacity: 1, duration: 0.15 }, T(55.7));
+    tl.fromTo("#o-units img", { opacity: 0, y: 120 }, { opacity: 1, y: 0, duration: 0.5, ease: "expo.out", stagger: 0.08 }, T(55.7));
+    tl.fromTo("#o-name span", { opacity: 0.2, filter: "blur(6px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.2, ease: "power3.out", stagger: 0.22 }, T(56.4));
+    tl.fromTo("#o-sub", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.3, ease: "expo.out" }, T(56.6));
+    window.__timelines["s11-tawaran"] = tl;
+  </script>
+</template>

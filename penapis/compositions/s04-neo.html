@@ -1,0 +1,60 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden;
+      background: radial-gradient(90% 50% at 50% 95%, rgba(25,181,230,.35), transparent 70%), linear-gradient(180deg, #0a2540, #0d3155); }
+    #n-head { position: absolute; left: 0; top: 320px; width: 1080px; text-align: center;
+      font: 900 56px/1.1 "Montserrat", sans-serif; color: #fff; }
+    #n-head b { color: var(--aqua); }
+    #n-people { position: absolute; left: 140px; top: 560px; width: 740px; height: 300px; }
+    .n-p { position: absolute; width: 120px; height: 200px; }
+    .n-p .hd { position: absolute; left: 30px; top: 0; width: 60px; height: 60px; border-radius: 50%; background: var(--aqua-soft); }
+    .n-p .bd { position: absolute; left: 0; top: 72px; width: 120px; height: 110px; border-radius: 60px 60px 18px 18px; background: var(--aqua); }
+    #n-prod-wrap { position: absolute; left: 340px; top: 440px; width: 400px; height: 600px; display: flex; align-items: flex-end; justify-content: center; }
+    #n-prod { height: 560px; filter: drop-shadow(0 30px 40px rgba(0,0,0,.5)); }
+    #n-name { position: absolute; left: 0; top: 400px; width: 1080px; text-align: center; opacity: 0;
+      font: 900 50px/1 "Montserrat", sans-serif; color: var(--aqua); letter-spacing: .14em; }
+    #n-loyal { position: absolute; left: 130px; top: 700px; padding: 18px 26px; border-radius: 24px;
+      background: #fff; box-shadow: 0 16px 40px rgba(0,0,0,.3); opacity: 0;
+      font: 900 40px/1.05 "Montserrat", sans-serif; color: var(--navy); text-align: center; }
+    #n-loyal .heart { color: var(--coral); font-size: 54px; }
+    #n-broke { position: absolute; left: 560px; top: 640px; width: 320px; text-align: center; opacity: 0; }
+    #n-broke .w { font: 900 74px/1 "Montserrat", sans-serif; color: var(--coral); position: relative; display: inline-block; }
+    #n-strike { position: absolute; left: -10px; top: 34px; width: 0; height: 12px; border-radius: 6px; background: #fff; }
+    #n-broke .sub { margin-top: 12px; font: 800 34px/1.1 "Montserrat", sans-serif; color: #fff; }
+  </style>
+  <div id="root" data-composition-id="s04-neo" data-width="1080" data-height="1920">
+    <div id="n-head">PELANGGAN<br /><b>COWAY</b> SAYA</div>
+    <div id="n-people">
+      <div class="n-p" style="left:0;top:60px"><div class="hd"></div><div class="bd"></div></div>
+      <div class="n-p" style="left:155px;top:0"><div class="hd"></div><div class="bd"></div></div>
+      <div class="n-p" style="left:310px;top:60px"><div class="hd"></div><div class="bd"></div></div>
+      <div class="n-p" style="left:465px;top:0"><div class="hd"></div><div class="bd"></div></div>
+      <div class="n-p" style="left:620px;top:60px"><div class="hd"></div><div class="bd"></div></div>
+    </div>
+    <div id="n-name">COWAY NEO</div>
+    <div id="n-prod-wrap"><img id="n-prod" src="assets/neo_cut.png" alt="Coway Neo" /></div>
+    <div id="n-loyal"><span class="heart">♥</span><br />SETIA<br />BERKHIDMAT</div>
+    <div id="n-broke"><span class="w">ROSAK?<span id="n-strike"></span></span><div class="sub">bukan sebabnya</div></div>
+  </div>
+  <script>
+    const S = 18.45, T = (t) => +(t - S).toFixed(3);
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#n-head", { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.2, ease: "power4.out" }, T(18.6));
+    tl.fromTo(".n-p", { opacity: 0, y: 60, scale: 0.6 }, { opacity: 1, y: 0, scale: 1, duration: 0.35, ease: "back.out(1.7)", stagger: 0.08 }, T(19.6));
+    // "Neo" 21.52: customers step aside, Neo rises
+    tl.to(".n-p", { opacity: 0, y: 80, scale: 0.7, duration: 0.2, ease: "power2.in", stagger: 0.03 }, T(21.3));
+    tl.to("#n-head", { opacity: 0, y: -30, duration: 0.18, ease: "power2.in" }, T(21.3));
+    tl.fromTo("#n-prod-wrap", { opacity: 0, y: 300 }, { opacity: 1, y: 0, duration: 0.55, ease: "expo.out" }, T(21.45));
+    tl.fromTo("#n-name", { opacity: 0, scale: 1.3 }, { opacity: 1, scale: 1, duration: 0.5, ease: "expo.out" }, T(21.5));
+    // "setia berkhidmat" 22.89
+    tl.to("#n-prod-wrap", { x: 120, duration: 0.45, ease: "power3.out" }, T(22.7));
+    tl.fromTo("#n-loyal", { opacity: 0, scale: 0.4, rotation: -8 }, { opacity: 1, scale: 1, rotation: -4, duration: 0.35, ease: "back.out(1.8)" }, T(22.85));
+    // "Mereka tak tukar sebab Neo rosak" 24.01 -> 25.30
+    tl.to("#n-loyal", { opacity: 0, x: -60, duration: 0.2, ease: "power2.in" }, T(24.0));
+    tl.to("#n-prod-wrap", { x: -190, duration: 0.45, ease: "power2.inOut" }, T(24.0));
+    tl.fromTo("#n-broke", { opacity: 0, scale: 0.6 }, { opacity: 1, scale: 1, duration: 0.25, ease: "back.out(1.7)" }, T(24.55));
+    tl.fromTo("#n-strike", { width: 0 }, { width: 330, duration: 0.18, ease: "power3.out" }, T(25.36));
+    tl.to(["#n-prod-wrap", "#n-broke", "#n-name"], { opacity: 0, filter: "blur(10px)", duration: 0.16, ease: "power2.in" }, T(25.68));
+    window.__timelines["s04-neo"] = tl;
+  </script>
+</template>
