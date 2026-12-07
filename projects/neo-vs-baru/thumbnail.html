@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="ms">
+  <head>
+    <meta charset="UTF-8" />
+    <!-- TikTok cover, 1080×1920. Everything that matters sits inside the 3:4 profile-grid crop (y 240–1680).
+         Render: node tools/thumbnail.mjs -> output/thumbnail-tiktok.jpg -->
+    <style>
+      @font-face { font-family: "Anton"; src: url("fonts/Anton-Regular.ttf"); }
+      @font-face { font-family: "Poppins"; font-weight: 800; src: url("fonts/Poppins-ExtraBold.ttf"); }
+      @font-face { font-family: "Poppins"; font-weight: 900; src: url("fonts/Poppins-Black.ttf"); }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1080px; height: 1920px; overflow: hidden; }
+      body { position: relative; font-family: "Poppins", sans-serif; color: #fff;
+        background: radial-gradient(120% 75% at 50% 45%, #1450a8 0%, #0b2f66 40%, #061733 85%); }
+      .abs { position: absolute; }
+      .cx { left: 0; right: 0; text-align: center; }
+      .disp { font-family: "Anton", sans-serif; text-transform: uppercase; line-height: 0.95; }
+      .shadow { text-shadow: 0 9px 0 rgba(0,0,0,0.38), 0 0 50px rgba(0,0,0,0.35); }
+      #grid { inset: 0; opacity: 0.10; background-size: 90px 90px;
+        background-image: linear-gradient(rgba(255,255,255,.7) 2px, transparent 2px), linear-gradient(90deg, rgba(255,255,255,.7) 2px, transparent 2px); }
+      #rays { width: 1700px; height: 1700px; left: -310px; top: 560px; border-radius: 50%;
+        background: repeating-conic-gradient(rgba(255,201,60,0.20) 0deg 10deg, rgba(255,201,60,0) 10deg 22.5deg);
+        -webkit-mask: radial-gradient(circle, #000 0%, rgba(0,0,0,0.85) 25%, transparent 60%); }
+      #glow { width: 760px; height: 760px; left: 420px; top: 560px; border-radius: 50%;
+        background: radial-gradient(circle, rgba(30,155,255,0.75) 0%, rgba(30,155,255,0) 65%); }
+
+      #tag { top: 265px; }
+      #tag span { display: inline-block; padding: 12px 40px 16px; border-radius: 999px; font: 400 70px/1 "Anton"; letter-spacing: 1px;
+        background: linear-gradient(90deg, #1e9bff, #0057d8); border: 5px solid rgba(255,255,255,0.9); box-shadow: 0 14px 36px rgba(0,87,216,0.6); }
+      #t1 { top: 385px; font-size: 128px; }
+      #t2 { top: 505px; font-size: 176px; color: #ffc93c; transform: rotate(-3deg); }
+
+      #neo { left: 120px; top: 820px; height: 440px; filter: sepia(0.6) saturate(0.5) brightness(0.8); transform: rotate(-9deg); opacity: 0.95; }
+      #neoX { left: 140px; top: 930px; width: 200px; height: 200px; }
+      #neoTag { left: 95px; top: 790px; transform: rotate(-9deg); background: #ff3b4e; color: #fff; font: 400 60px/1 "Anton";
+        padding: 10px 26px 14px; border-radius: 16px; box-shadow: 0 12px 30px rgba(0,0,0,0.4); }
+      #arrow { left: 405px; top: 960px; width: 170px; }
+      #cw { left: 600px; top: 745px; height: 575px; filter: drop-shadow(0 30px 40px rgba(0,0,0,0.5)); }
+      #cwTag { left: 610px; top: 725px; transform: rotate(6deg); background: #22d67e; color: #032a17; font: 400 66px/1 "Anton";
+        padding: 10px 26px 14px; border-radius: 16px; box-shadow: 0 12px 30px rgba(0,0,0,0.4); }
+
+      #save { top: 1330px; font-size: 110px; }
+      #amount { top: 1435px; font-size: 235px; color: #ffc93c; }
+      .coin { position: absolute; width: 86px; height: 86px; border-radius: 50%; border: 5px solid #b97800;
+        background: radial-gradient(circle at 35% 30%, #fff6c4 0%, #ffd24a 35%, #e09a12 75%, #a86a00 100%);
+        box-shadow: inset 0 -7px 0 rgba(0,0,0,0.18), 0 10px 20px rgba(0,0,0,0.35); }
+
+      #handle { top: 1740px; font: 900 50px/1 "Poppins"; color: #ffffff; opacity: 0.92; }
+    </style>
+  </head>
+  <body>
+    <div id="grid" class="abs"></div>
+    <div id="rays" class="abs"></div>
+    <div id="glow" class="abs"></div>
+
+    <div id="tag" class="abs cx"><span>PROMO TRADE-IN</span></div>
+    <div id="t1" class="abs cx disp shadow">Penapis air</div>
+    <div id="t2" class="abs cx disp shadow">Dah lama?</div>
+
+    <img id="neo" class="abs" src="public/neo.png" alt="" />
+    <svg id="neoX" class="abs" viewBox="0 0 100 100"><path d="M18 18 L82 82 M82 18 L18 82" stroke="#ff3b4e" stroke-width="16" stroke-linecap="round"/></svg>
+    <div id="neoTag" class="abs">LAMA</div>
+    <svg id="arrow" class="abs" viewBox="0 0 100 60"><path d="M6 30 H80 M58 8 L86 30 L58 52" fill="none" stroke="#ffc93c" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    <img id="cw" class="abs" src="public/coway-baru.png" alt="" />
+    <div id="cwTag" class="abs">BARU!</div>
+
+    <div class="coin" style="left:70px;top:1380px;transform:rotate(-20deg)"></div>
+    <div class="coin" style="left:930px;top:1340px;width:70px;height:70px"></div>
+    <div class="coin" style="left:930px;top:1560px;width:90px;height:90px"></div>
+    <div class="coin" style="left:60px;top:1560px;width:64px;height:64px"></div>
+    <div id="save" class="abs cx disp shadow">Jimat</div>
+    <div id="amount" class="abs cx disp shadow">RM958!</div>
+
+    <div id="handle" class="abs cx">aliffcowayfx · 014-5341758</div>
+  </body>
+</html>
