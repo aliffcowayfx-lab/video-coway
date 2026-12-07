@@ -138,12 +138,14 @@
       #h9a { top: 300px; font-size: 112px; }
       #h9b { top: 420px; font-size: 150px; color: var(--gold); }
       #phone { left: 130px; top: 305px; width: 96px; }
-      #name { top: 1110px; }
-      #name .pill { position: relative; overflow: hidden; background: #fff; color: #0057d8; font: 400 70px/1 var(--display); letter-spacing: 2px;
+      #name { top: 1000px; }
+      #tel { top: 1128px; font: 800 66px/1 var(--body); color: #fff; text-shadow: 0 6px 0 rgba(0,0,0,0.45); letter-spacing: 1px; }
+      #telIcon { display: inline-block; width: 58px; height: 58px; vertical-align: -8px; margin-right: 16px; }
+      #name .pill { position: relative; overflow: hidden; background: #fff; color: #0057d8; font: 900 64px/1 var(--body); letter-spacing: 0;
         border: 6px solid var(--blue); box-shadow: 0 18px 50px rgba(0,0,0,0.45); padding: 16px 44px 22px; }
       #shine { position: absolute; top: -20px; left: -200px; width: 120px; height: 200px; background: linear-gradient(90deg, transparent, rgba(30,155,255,0.45), transparent);
         transform: rotate(20deg); }
-      #ring { left: 250px; top: 1080px; width: 580px; height: 160px; border-radius: 999px; border: 6px solid var(--blue); opacity: 0; }
+      #ring { left: 250px; top: 975px; width: 580px; height: 150px; border-radius: 999px; border: 6px solid var(--blue); opacity: 0; }
 
       /* ---------- captions: bottom edge pinned at y 1245, centred on x 450 */
       #caps { left: 0; top: 0; width: 1080px; height: 1920px; pointer-events: none; }
@@ -153,17 +155,17 @@
     </style>
   </head>
   <body>
-    <div id="root" data-composition-id="main" data-start="0" data-duration="38.4" data-width="1080" data-height="1920">
+    <div id="root" data-composition-id="main" data-start="0" data-duration="39.4" data-width="1080" data-height="1920">
 
       <!-- ======================= BACKGROUND ======================= -->
-      <div id="bg" class="clip" data-start="0" data-duration="38.4" data-track-index="0">
+      <div id="bg" class="clip" data-start="0" data-duration="39.4" data-track-index="0">
         <div id="grid"></div>
         <div id="blobA" class="blob"></div>
         <div id="blobB" class="blob"></div>
         <div id="specks"></div>
       </div>
 
-      <div id="stage" class="clip" data-start="0" data-duration="38.4" data-track-index="1">
+      <div id="stage" class="clip" data-start="0" data-duration="39.4" data-track-index="1">
 
         <!-- ======================= 1. HOOK  0.00–2.88 ======================= -->
         <div id="s1" class="clip" data-start="0" data-duration="2.95" data-track-index="2">
@@ -186,7 +188,7 @@
         </div>
 
         <!-- ======================= NEW COWAY (3.0 → end) ======================= -->
-        <div id="cwWrap" class="clip" data-start="3.0" data-duration="35.4" data-track-index="5">
+        <div id="cwWrap" class="clip" data-start="3.0" data-duration="36.4" data-track-index="5">
           <div id="cwGlow"></div>
           <img id="cwImg" src="public/coway-baru.png" alt="" />
         </div>
@@ -272,18 +274,19 @@
           </div>
         </div>
 
-        <!-- ======================= 9. CALL TO ACTION  34.93–38.4 ======================= -->
-        <div id="s9" class="clip" data-start="34.85" data-duration="3.55" data-track-index="14">
+        <!-- ======================= 9. CALL TO ACTION  34.93–39.4 ======================= -->
+        <div id="s9" class="clip" data-start="34.85" data-duration="4.55" data-track-index="14">
           <svg id="phone" class="abs" viewBox="0 0 48 48"><path d="M14 4h8l3 10-5 4a26 26 0 0 0 10 10l4-5 10 3v8a4 4 0 0 1-4 4C19 38 10 29 10 8a4 4 0 0 1 4-4z" fill="#22d67e"/></svg>
           <div id="h9a" class="abs center-x disp shadow">&nbsp;&nbsp;Hubungi saya</div>
           <div id="h9b" class="abs center-x disp shadow">Sekarang!</div>
           <div id="ring" class="abs"></div>
-          <div id="name" class="abs low"><span class="pill"><span id="shine"></span>Aliff Coway FX</span></div>
+          <div id="name" class="abs low"><span class="pill"><span id="shine"></span>aliffcowayfx</span></div>
+          <div id="tel" class="abs low"><svg id="telIcon" viewBox="0 0 48 48"><path d="M14 4h8l3 10-5 4a26 26 0 0 0 10 10l4-5 10 3v8a4 4 0 0 1-4 4C19 38 10 29 10 8a4 4 0 0 1 4-4z" fill="#22d67e"/></svg>014-5341758</div>
         </div>
       </div>
 
       <div id="redflash" class="clip" data-start="2.2" data-duration="0.6" data-track-index="15"></div>
-      <div id="flash" class="clip" data-start="0" data-duration="38.4" data-track-index="16"></div>
+      <div id="flash" class="clip" data-start="0" data-duration="39.4" data-track-index="16"></div>
 
       <!-- ======================= CAPTIONS ======================= -->
       <div id="caps" class="clip" data-start="0" data-duration="37.4" data-track-index="17"></div>
@@ -291,7 +294,7 @@
       <!-- ======================= AUDIO ======================= -->
       <audio id="vo" src="public/voiceover_edit.wav" data-start="0" data-duration="37.52" data-volume="1" data-track-index="20"></audio>
       <audio id="mus1" src="public/music.wav" data-start="0" data-duration="29.2" data-volume="0.11" data-fade-out="0.35" data-track-index="21"></audio>
-      <audio id="mus2" src="public/music.wav" data-start="30.76" data-media-start="30.76" data-duration="7.64" data-volume="0.13" data-fade-out="1.2" data-track-index="21"></audio>
+      <audio id="mus2" src="public/music.wav" data-start="30.76" data-media-start="30.76" data-duration="8.64" data-volume="0.13" data-fade-out="1.2" data-track-index="21"></audio>
 
       <audio id="fx01" src="public/sfx/hit.wav" data-start="0" data-duration="1.2" data-volume="0.55" data-track-index="22"></audio>
       <audio id="fx02" src="public/sfx/tick.wav" data-start="0.25" data-duration="0.05" data-volume="0.35" data-track-index="23"></audio>
@@ -334,6 +337,7 @@
       <audio id="fx39" src="public/sfx/pop_hi.wav" data-start="34.11" data-duration="0.16" data-volume="0.45" data-track-index="22"></audio>
       <audio id="fx40" src="public/sfx/notif.wav" data-start="34.93" data-duration="0.9" data-volume="0.45" data-track-index="22"></audio>
       <audio id="fx41" src="public/sfx/sparkle.wav" data-start="36.02" data-duration="1.0" data-volume="0.35" data-track-index="22"></audio>
+      <audio id="fx43" src="public/sfx/pop_hi.wav" data-start="36.5" data-duration="0.16" data-volume="0.4" data-track-index="22"></audio>
       <audio id="fx42" src="public/sfx/hit_soft.wav" data-start="36.8" data-duration="0.9" data-volume="0.35" data-track-index="23"></audio>
     </div>
 
@@ -364,7 +368,7 @@
       // caption lines: [first word index, last word index]
       const LINES = [[0,5],[6,8],[9,13],[14,17],[18,21],[22,24],[25,28],[29,31],[32,35],[36,38],
                      [39,43],[44,45],[46,48],[49,50],[51,52],[53,56],[57,61],[62,64]];
-      // words 65–67 ("Aliff Coway FX") are shown by the name plate instead of a caption line
+      // words 65–67 ("Aliff Coway FX") are shown by the name plate (aliffcowayfx + phone number) instead of a caption line
       const HOT = new Set(["RM1,000!","RM69","RM18.","percuma!","RM18","RM62","RM69.","RM5,796","RM4,838.","RM958!","2","trade-in","sekarang!"]);
 
       // deterministic pseudo-random (no Math.random in renders)
@@ -442,10 +446,10 @@
       }
 
       // ---- background: slow drift for the whole film
-      tl.fromTo("#grid", { y: 0 }, { y: 180, duration: 38.4, ease: "none" }, 0);
-      tl.fromTo("#blobA", { x: 0, y: 0 }, { x: 380, y: 520, duration: 38.4, ease: "sine.inOut" }, 0);
-      tl.fromTo("#blobB", { x: 0, y: 0 }, { x: -420, y: -600, duration: 38.4, ease: "sine.inOut" }, 0);
-      tl.fromTo("#specks", { y: 0 }, { y: -320, duration: 38.4, ease: "none" }, 0);
+      tl.fromTo("#grid", { y: 0 }, { y: 180, duration: 39.4, ease: "none" }, 0);
+      tl.fromTo("#blobA", { x: 0, y: 0 }, { x: 380, y: 520, duration: 39.4, ease: "sine.inOut" }, 0);
+      tl.fromTo("#blobB", { x: 0, y: 0 }, { x: -420, y: -600, duration: 39.4, ease: "sine.inOut" }, 0);
+      tl.fromTo("#specks", { y: 0 }, { y: -320, duration: 39.4, ease: "none" }, 0);
 
       // ---- 1. HOOK: "Penapis air kat rumah dah lama?"
       flash(0, 0.9, 0.4);
@@ -573,7 +577,7 @@
       out("#h8a, #h8b, #orbit", 34.82, { opacity: 0, y: -50 }, 0.18);
 
       // ---- 9. "Hubungi saya sekarang! Aliff Coway FX"
-      tl.to("#cwImg", { scale: 0.78, y: 20, duration: 0.4, ease: "power2.out" }, 34.9);
+      tl.to("#cwImg", { scale: 0.7, y: -15, duration: 0.4, ease: "power2.out" }, 34.9);
       popIn("#h9a", 34.93, { y: -70, opacity: 0, scale: 1 }, 0.3, "power3.out");
       popIn("#phone", 34.93, { scale: 0, opacity: 0, rotation: -40 }, 0.35);
       tl.to("#phone", { rotation: 14, duration: 0.07, yoyo: true, repeat: 7, ease: "none" }, 35.3);
@@ -584,6 +588,11 @@
       tl.fromTo("#shine", { x: 0 }, { x: 900, duration: 0.7, ease: "power2.inOut", immediateRender: false }, 37.5);
       tl.fromTo("#ring", { opacity: 0.9, scale: 0.9 }, { opacity: 0, scale: 1.25, duration: 0.9, ease: "power2.out" }, 36.5);
       tl.fromTo("#ring", { opacity: 0.9, scale: 0.9 }, { opacity: 0, scale: 1.25, duration: 0.9, ease: "power2.out", immediateRender: false }, 37.4);
+      tl.fromTo("#ring", { opacity: 0.9, scale: 0.9 }, { opacity: 0, scale: 1.25, duration: 0.9, ease: "power2.out", immediateRender: false }, 38.3);
+      tl.fromTo("#shine", { x: 0 }, { x: 900, duration: 0.7, ease: "power2.inOut", immediateRender: false }, 38.6);
+      popIn("#tel", 36.5, { y: 60, opacity: 0, scale: 0.7 }, 0.35, "back.out(2)");
+      tl.to("#telIcon", { rotation: 14, duration: 0.07, yoyo: true, repeat: 7, ease: "none" }, 36.9);
+      tl.to("#telIcon", { rotation: 14, duration: 0.07, yoyo: true, repeat: 7, ease: "none" }, 38.1);
       tl.to("#h9b", { scale: 1.06, duration: 0.35, yoyo: true, repeat: 3, ease: "sine.inOut" }, 36.4);
 
       // ---------------------------------------------------------------- captions
@@ -605,7 +614,7 @@
       gsap.set(["#h1a","#h1b","#stamp","#h2a","#h2b .pill","#h3a","#h3b","#rays3","#priceCard","#p4a","#p4b","#p4c",
                 "#h5 .pill","#refLine","#refLbl","#lbl1","#lbl2","#lbl3","#lbl4","#val1","#val2","#val3","#val4","#free","#gap","#gapLbl",
                 "#h6a","#h6b","#oldLbl","#oldTot","#arrow","#newLbl","#newTot","#h7a","#h7b","#h7c","#h7d","#rays7",
-                "#h8a","#h8b","#orbit","#h9a","#h9b","#phone","#name .pill","#ring","#cwGlow",".coin",".confetti"], { opacity: 0 });
+                "#h8a","#h8b","#orbit","#h9a","#h9b","#phone","#name .pill","#tel","#ring","#cwGlow",".coin",".confetti"], { opacity: 0 });
       tl.seek(0);
     </script>
   </body>

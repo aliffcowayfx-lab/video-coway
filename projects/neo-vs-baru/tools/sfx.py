@@ -159,7 +159,7 @@ def make_sfx():
 
 
 # ---------------------------------------------------------------- music bed (112 bpm, C major, I-V-vi-IV)
-def music(dur=39.0, bpm=112):
+def music(dur=40.0, bpm=112):
     n = int(SR * dur); out = np.zeros(n); beat = 60 / bpm
     chords = [[60, 64, 67], [55, 59, 62], [57, 60, 64], [53, 57, 60]]
     bass = [36, 31, 33, 29]

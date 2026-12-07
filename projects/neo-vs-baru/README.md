@@ -1,6 +1,6 @@
 # Coway Trade-in — Jimat RM958 (HyperFrames)
 
-38-second vertical video built with [HyperFrames](https://hyperframes.heygen.com): `index.html` is the
+39-second vertical video built with [HyperFrames](https://hyperframes.heygen.com): `index.html` is the
 whole film (HTML + GSAP), rendered to MP4 by the `hyperframes` CLI. See `EDIT-NOTES.md` for the
 transcript, what was cut and the scene / SFX map.
 
@@ -15,6 +15,6 @@ python3 tools/sfx.py                               # synthesised SFX + music bed
 npx hyperframes check                              # lint + layout + safe zones
 npx hyperframes snapshot --at 1,6,14,31            # look at frames
 npx hyperframes render -q draft -o preview.mp4     # quick preview
-npx hyperframes render -o final.mp4                # final (not rendered yet)
+npx hyperframes render -q delivery -o work/final_raw.mp4   # final -> output/ after loudnorm -14 LUFS
 ```
 Caption word times also live in the `WORDS` array at the top of the script in `index.html`.

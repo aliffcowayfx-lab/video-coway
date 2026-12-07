@@ -55,14 +55,19 @@ Janji "jimat hampir RM1,000" muncul pada 4.8 s dengan kaunter + hujan syiling.
 | 22.1–29.1 | Jumlah bayaran… RM4,838 | RM5,796 dicoret merah, anak panah, kaunter menurun → **RM4,838** hijau | whoosh, thud, slash, riser |
 | 29.2–32.9 | Maknanya, anda jimat RM958! | Skrin malap → "ANDA JIMAT" → **RM958!** slam, sinar, syiling + konfeti, bukti 5,796 − 4,838 | muzik berhenti, riser → BOOM, hujan syiling, sparkle, muzik masuk semula |
 | 33.0–34.9 | Siap servis setiap 2 bulan | Coway + ikon spanar/titisan/tick mengorbit, "SETIAP **2** BULAN" | whoosh, clink, pop |
-| 34.9–38.4 | Hubungi saya sekarang! Aliff Coway FX | Ikon telefon bergetar, "SEKARANG!" berdenyut, papan nama berkilat + cincin denyut | notifikasi, sparkle, hit |
+| 34.9–39.4 | Hubungi saya sekarang! Aliff Coway FX | Ikon telefon bergetar, "SEKARANG!" berdenyut, papan nama **aliffcowayfx** berkilat + cincin denyut, nombor **014-5341758** | notifikasi, sparkle, pop, hit |
 
 Caption: highlight perkataan demi perkataan; angka & kata kunci jadi kuning.
 Semua teks berada dalam safe zone TikTok / Reels / Shorts (y 290–1245).
 Bunyi & muzik disintesis dari kod (`tools/sfx.py`) — tiada audio berhakcipta.
 
-## 5. Andaian yang perlu disahkan
+## 5. Kad penutup
 
-- `Neo.jpeg` = penapis **lama** (yang di-trade-in), `Coway baru.jpeg` = unit **baru**.
-- Nama di hujung ditulis **"Aliff Coway FX"** (Whisper dengar "Alif Kowei FX").
-- Tiada nombor telefon / WhatsApp dalam bahan — boleh ditambah di papan nama hujung.
+- Papan nama: **aliffcowayfx** (huruf kecil, macam handle) + **014-5341758**.
+- Kad penutup dipanjangkan 1 s (video 39.4 s) supaya nombor telefon sempat dibaca.
+- `Neo.jpeg` dianggap penapis **lama** (yang di-trade-in), `Coway baru.jpeg` unit **baru**.
+
+## 6. Output
+
+- `output/coway-trade-in-jimat-rm958.mp4` — final 1080×1920, 30 fps, audio -14 LUFS (sasaran TikTok/Reels).
+- `preview/` — preview draf lama + storyboard.
