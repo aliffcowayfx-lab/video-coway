@@ -1,0 +1,342 @@
+[
+ {
+  "text": "Penapis",
+  "start": 0.02,
+  "end": 0.4
+ },
+ {
+  "text": "air",
+  "start": 0.4,
+  "end": 0.52
+ },
+ {
+  "text": "kat",
+  "start": 0.52,
+  "end": 0.7
+ },
+ {
+  "text": "rumah",
+  "start": 0.7,
+  "end": 0.92
+ },
+ {
+  "text": "dah",
+  "start": 0.92,
+  "end": 1.12
+ },
+ {
+  "text": "lama?",
+  "start": 1.12,
+  "end": 1.68
+ },
+ {
+  "text": "Jangan",
+  "start": 1.68,
+  "end": 1.95
+ },
+ {
+  "text": "buang",
+  "start": 1.95,
+  "end": 2.25
+ },
+ {
+  "text": "dulu!",
+  "start": 2.25,
+  "end": 2.9
+ },
+ {
+  "text": "Tukar",
+  "start": 2.9,
+  "end": 3.22
+ },
+ {
+  "text": "dengan",
+  "start": 3.22,
+  "end": 3.32
+ },
+ {
+  "text": "promo",
+  "start": 3.32,
+  "end": 3.66
+ },
+ {
+  "text": "trade-in",
+  "start": 3.66,
+  "end": 4.18
+ },
+ {
+  "text": "Coway",
+  "start": 4.18,
+  "end": 4.79
+ },
+ {
+  "text": "dan",
+  "start": 4.79,
+  "end": 4.87
+ },
+ {
+  "text": "jimat",
+  "start": 4.87,
+  "end": 5.35
+ },
+ {
+  "text": "hampir",
+  "start": 5.35,
+  "end": 5.75
+ },
+ {
+  "text": "RM1,000!",
+  "start": 5.75,
+  "end": 7.07
+ },
+ {
+  "text": "Harga",
+  "start": 7.07,
+  "end": 7.42
+ },
+ {
+  "text": "biasa",
+  "start": 7.42,
+  "end": 7.96
+ },
+ {
+  "text": "RM69",
+  "start": 7.96,
+  "end": 8.88
+ },
+ {
+  "text": "sebulan.",
+  "start": 8.88,
+  "end": 9.63
+ },
+ {
+  "text": "Tapi",
+  "start": 9.63,
+  "end": 9.95
+ },
+ {
+  "text": "dengan",
+  "start": 9.95,
+  "end": 10.25
+ },
+ {
+  "text": "trade-in,",
+  "start": 10.25,
+  "end": 11.01
+ },
+ {
+  "text": "bulan",
+  "start": 11.01,
+  "end": 11.37
+ },
+ {
+  "text": "pertama",
+  "start": 11.37,
+  "end": 11.61
+ },
+ {
+  "text": "cuma",
+  "start": 11.61,
+  "end": 11.99
+ },
+ {
+  "text": "RM18.",
+  "start": 11.99,
+  "end": 13.18
+ },
+ {
+  "text": "Bulan",
+  "start": 13.18,
+  "end": 13.44
+ },
+ {
+  "text": "kedua,",
+  "start": 13.44,
+  "end": 13.96
+ },
+ {
+  "text": "percuma!",
+  "start": 13.96,
+  "end": 14.81
+ },
+ {
+  "text": "Bulan",
+  "start": 14.81,
+  "end": 15.05
+ },
+ {
+  "text": "ketiga",
+  "start": 15.05,
+  "end": 15.43
+ },
+ {
+  "text": "hingga",
+  "start": 15.43,
+  "end": 15.73
+ },
+ {
+  "text": "ke-8,",
+  "start": 15.73,
+  "end": 16.37
+ },
+ {
+  "text": "RM18",
+  "start": 16.37,
+  "end": 17.29
+ },
+ {
+  "text": "je",
+  "start": 17.29,
+  "end": 17.47
+ },
+ {
+  "text": "sebulan.",
+  "start": 17.47,
+  "end": 18.1
+ },
+ {
+  "text": "Lepas",
+  "start": 18.1,
+  "end": 18.42
+ },
+ {
+  "text": "tu,",
+  "start": 18.42,
+  "end": 18.82
+ },
+ {
+  "text": "bayar",
+  "start": 18.82,
+  "end": 19.22
+ },
+ {
+  "text": "RM62",
+  "start": 19.22,
+  "end": 20.08
+ },
+ {
+  "text": "je,",
+  "start": 20.08,
+  "end": 20.48
+ },
+ {
+  "text": "bukan",
+  "start": 20.48,
+  "end": 20.88
+ },
+ {
+  "text": "RM69.",
+  "start": 20.88,
+  "end": 22.09
+ },
+ {
+  "text": "Jumlah",
+  "start": 22.09,
+  "end": 22.41
+ },
+ {
+  "text": "bayaran",
+  "start": 22.41,
+  "end": 22.77
+ },
+ {
+  "text": "turun",
+  "start": 22.77,
+  "end": 23.42
+ },
+ {
+  "text": "dari",
+  "start": 23.42,
+  "end": 23.74
+ },
+ {
+  "text": "RM5,796",
+  "start": 23.74,
+  "end": 26.01
+ },
+ {
+  "text": "kepada",
+  "start": 26.01,
+  "end": 26.33
+ },
+ {
+  "text": "RM4,838.",
+  "start": 26.33,
+  "end": 29.16
+ },
+ {
+  "text": "Maknanya,",
+  "start": 29.16,
+  "end": 29.94
+ },
+ {
+  "text": "anda",
+  "start": 29.94,
+  "end": 30.22
+ },
+ {
+  "text": "jimat",
+  "start": 30.22,
+  "end": 30.76
+ },
+ {
+  "text": "RM958!",
+  "start": 30.76,
+  "end": 32.97
+ },
+ {
+  "text": "Siap",
+  "start": 32.97,
+  "end": 33.3
+ },
+ {
+  "text": "servis",
+  "start": 33.3,
+  "end": 33.73
+ },
+ {
+  "text": "setiap",
+  "start": 33.73,
+  "end": 34.11
+ },
+ {
+  "text": "2",
+  "start": 34.11,
+  "end": 34.27
+ },
+ {
+  "text": "bulan.",
+  "start": 34.27,
+  "end": 34.93
+ },
+ {
+  "text": "Hubungi",
+  "start": 34.93,
+  "end": 35.29
+ },
+ {
+  "text": "saya",
+  "start": 35.29,
+  "end": 35.41
+ },
+ {
+  "text": "sekarang!",
+  "start": 35.41,
+  "end": 36.02
+ },
+ {
+  "text": "Aliff",
+  "start": 36.02,
+  "end": 36.5
+ },
+ {
+  "text": "Coway",
+  "start": 36.5,
+  "end": 36.8
+ },
+ {
+  "text": "FX",
+  "start": 36.8,
+  "end": 37.3
+ }
+]
