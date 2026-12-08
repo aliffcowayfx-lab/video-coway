@@ -1,4 +1,4 @@
-# Skrip Storytelling — Coway Washer Dryer (Basuh 12 kg / Kering 10 kg)
+# Skrip Storytelling — Coway Washer Dryer (Basuh 12 kg / Kering 9 kg)
 
 **Tajuk video:** "Baju Sekolah Tak Kering"
 **Format:** video tegak 9:16 (TikTok / Reels / Shorts), lebih kurang 60 saat
@@ -19,7 +19,7 @@
 | 15–21s | Rumah dia kondo. Tiada ampaian. Baju sidai dalam rumah, sampai berbau. Cadar dengan selimut, dah sebulan tak sempat basuh. | Baju bergantung di kerusi dan pintu. Ikon bau. Timbunan cadar. |
 | 21–24s | Saya cadangkan satu benda: **Coway Washer Dryer.** | Mesin muncul dengan kilauan. Teks: **COWAY WASHER DRYER** |
 | 24–30s | Basuh sampai **12 kilo.** Baju satu keluarga, cadar, selimut tebal, sekali jalan. | Angka **12 KG** besar. Bakul baju penuh masuk ke dalam drum. |
-| 30–36s | Lepas basuh, terus keringkan, sampai **10 kilo.** Satu mesin. Tak payah sidai. Tak payah tunggu panas. | Angka **10 KG**. Ikon ampaian dipangkah. Awan hujan bertukar jadi matahari kecil. |
+| 30–36s | Lepas basuh, terus keringkan, sampai **9 kilo.** Satu mesin. Tak payah sidai. Tak payah tunggu panas. | Angka **9 KG**. Ikon ampaian dipangkah. Awan hujan bertukar jadi matahari kecil. |
 | 36–43s | Seminggu lepas itu, dia hantar gambar. Anak dia pakai baju sekolah, kering, wangi. Dia tulis: *"Malam ini, saya tidur awal."* | Bubble mesej baru + gambar (ilustrasi) budak dengan beg sekolah. Bulan dan bintang. |
 | 43–49s | Masa itu saya sedar. Orang bukan beli mesin basuh. Orang beli **masa.** Masa tidur. Masa dengan anak. | Jam berpusing perlahan, kemudian berhenti. Teks: **ORANG BELI MASA** |
 | 49–56s | Musim hujan dah sampai. Kalau korang pun penat kejar matahari setiap hari, jom tengok dulu. Ada pakej bulanan, taklah berat sangat. | Hujan di luar, mesin berputar di dalam. Teks: **PAKEJ BULANAN** |
@@ -47,7 +47,7 @@ Saya cadangkan satu benda: Coway Washer Dryer.
 Basuh sampai 12 kilo.
 Baju satu keluarga, cadar, selimut tebal, sekali jalan.
 
-Lepas basuh, terus keringkan, sampai 10 kilo.
+Lepas basuh, terus keringkan, sampai 9 kilo.
 Satu mesin. Tak payah sidai. Tak payah tunggu panas.
 
 Seminggu lepas itu, dia hantar gambar.
@@ -78,7 +78,7 @@ Saya Aliff Shafiq.
 
 ## Kapsyen + hashtag
 
-> Musim hujan, baju tak kering, rumah tiada ampaian. Basuh 12 kg, kering 10 kg, satu mesin. 🌧️➡️☀️
+> Musim hujan, baju tak kering, rumah tiada ampaian. Basuh 12 kg, kering 9 kg, satu mesin. 🌧️➡️☀️
 > DM saya untuk pakej bulanan.
 
 #coway #cowaymalaysia #washerdryer #mesinbasuh #musimhujan #tipsrumah #ibubekerja #kondolife
