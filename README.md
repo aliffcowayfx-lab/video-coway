@@ -30,3 +30,26 @@ matching `s_*` function in `video/render.py` (scene times are in `SCENES`).
 Preview one frame: `python3 video/render.py --still 30.9 frame.png`.
 
 Fonts: Anton and Poppins (SIL Open Font License, from Google Fonts).
+
+---
+
+# Video Washer Dryer Coway — "Baju Sekolah Tak Kering"
+
+An 80-second vertical video (9:16, 1080×1920, 30 fps) for the Coway washer dryer
+(wash 12 kg, dry 9 kg), built from `assets/washer-dryer/voiceover.mp3` (ElevenLabs) and
+`assets/washer-dryer/washer-dryer-coway.jpg`. Script: `skrip/washer-dryer-musim-hujan.md`.
+
+| File | What it is |
+|---|---|
+| `output/washer-dryer-baju-sekolah.mp4` | Final video: voice + music + rain + sound effects |
+| `output/washer-dryer-baju-sekolah_suara-sahaja.mp4` | Same video, voice only |
+| `output/thumbnail-washer-dryer.jpg` | Designed TikTok cover |
+| `output/cover-washer-dryer.jpg` | Plain frame from the video |
+
+- Captions: `video/washer_dryer/wd_captions.json` (Whisper word timings, spelling corrected by hand).
+- Scenes: `video/washer_dryer/wd_render.py` (18 scenes; drawing helpers are imported from `video/render.py`).
+- Sound: `video/washer_dryer/wd_sound.py`. The voice is compressed and the music sits lower than in
+  the first video, and the final mix is mastered to -12 LUFS so the voice is loud and clear.
+
+Rebuild: `./build-washer-dryer.sh`. Preview one frame:
+`python3 video/washer_dryer/wd_render.py --still 33.6 frame.png`.
