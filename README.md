@@ -30,3 +30,37 @@ matching `s_*` function in `video/render.py` (scene times are in `SCENES`).
 Preview one frame: `python3 video/render.py --still 30.9 frame.png`.
 
 Fonts: Anton and Poppins (SIL Open Font License, from Google Fonts).
+
+---
+
+# Video Ceramah "Buat Baik, Biar Allah Yang Balas"
+
+A 56-second vertical (9:16, 1080×1920, 30 fps) motion-graphics video for TikTok, Reels and Shorts,
+built from the ceramah audio `assets/ceramah-buat-baik.mp3` (Kelantan dialect, ~54 s).
+
+## Output
+| File | What it is |
+|---|---|
+| `output/ceramah-buat-baik.mp4` | Final video: talk + music bed + sound effects |
+| `output/ceramah-buat-baik_suara-sahaja.mp4` | Same video, talk only |
+| `output/ceramah-buat-baik_cover.jpg` | Cover frame ("JANJI TUHAN") |
+
+## How it is made
+- **Captions** (`ceramah/captions.json`): transcribed with Whisper (two model sizes, word timings
+  averaged), then corrected by hand from Kelantan dialect. The word being spoken is highlighted.
+- **Animation** (`ceramah/render.py`): 13 kinetic-typography scenes drawn with Skia, each timed to
+  the words: the heart cracks on "sakit hati", the stamp lands on "tak bayar", "TAK!" slams on the
+  word, light comes back down on "boleh balik", chains lock on "tersangkut", the world joins hands
+  on "dunia aman damai". The background is an Islamic 8-point star lattice whose glow follows the
+  speaker's voice and the music beat.
+- **Sound** (`ceramah/sound.py`): a 92 BPM frame-drum and pad bed in a Hijaz flavour, with whooshes,
+  impacts, stamps, chain clanks and shimmers on the key words, all synthesised from code and ducked
+  under the voice.
+
+## Rebuild
+```bash
+pip install skia-python numpy pillow scipy   # plus ffmpeg on PATH
+./build-ceramah.sh
+```
+To change a caption, edit `ceramah/captions.json`. Scene times are in `SCENES` in `ceramah/render.py`.
+Preview frames: `python3 ceramah/render.py --still 29.6 a.png 45.9 b.png`.
