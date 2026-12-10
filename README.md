@@ -30,3 +30,6 @@ matching `s_*` function in `video/render.py` (scene times are in `SCENES`).
 Preview one frame: `python3 video/render.py --still 30.9 frame.png`.
 
 Fonts: Anton and Poppins (SIL Open Font License, from Google Fonts).
+
+## Other videos
+- `doa/`: "Dua Malam Istimewa", a 31-second Islamic doa video for malam Jumaat & 1 Rejab. See `doa/README.md`.
