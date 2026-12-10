@@ -24,8 +24,8 @@ DUR = 99.5
 NFRAMES = int(round(DUR * FPS))
 CX = W / 2
 
-# Name said at the very end ("Saya, ___ Coway."). Leave empty to show just "Saya, Coway."
-SIGN_NAME = os.environ.get("SIGN_NAME", "")
+# Name said at the very end ("Saya, ___ Coway."). Set SIGN_NAME="" to show just "Saya, Coway."
+SIGN_NAME = os.environ.get("SIGN_NAME", "Epy x")
 
 # ------------------------------------------------------------------ layout
 BX, BY, BW, BH = 40, 760, 1000, 620       # the beige stage band
@@ -866,7 +866,7 @@ def s_akhir(c, t):  # 95.6 - end  closing card
     hearts_rise(c, t, 96.2, CX, 830, 5, 12, size=30)
     a = eo(prog(t, 96.0, 0.4))
     if a > 0:
-        label_below(c, t, 96.0, "DM SAYA", colr=TEAL)
+        label_below(c, t, 96.0, f"DM {SIGN_NAME} Coway" if SIGN_NAME else "DM SAYA", colr=TEAL)
 
 
 SCENES = [

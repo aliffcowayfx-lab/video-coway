@@ -33,7 +33,7 @@ Built from `assets/voiceover.mp3`, `assets/coway-studio.png` and `assets/coway-s
 ```bash
 pip install skia-python numpy pillow     # plus ffmpeg on PATH
 ./build.sh
-SIGN_NAME="Nama Anda" ./build.sh         # show your name in the last line: "Saya, Nama Anda Coway."
+SIGN_NAME="Nama Lain" ./build.sh         # change the name in the last line (default: "Epy x")
 ```
 Preview one frame: `python3 video/render.py --still 31.0 frame.png`.
 
