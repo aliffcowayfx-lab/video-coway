@@ -1,0 +1,12 @@
+{
+  "name": "epy-coway-last-call",
+  "private": true,
+  "scripts": {
+    "build": "./build.sh",
+    "check": "cd project && npx hyperframes check",
+    "preview": "cd project && npx hyperframes preview --background"
+  },
+  "dependencies": {
+    "hyperframes": "0.10.33"
+  }
+}

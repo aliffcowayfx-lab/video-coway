@@ -1,0 +1,457 @@
+<!doctype html>
+<html lang="ms" data-resolution="portrait">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1080, height=1920" />
+<title>Epy x Coway — Last Call RM20</title>
+<script src="assets/gsap.min.js"></script>
+<style>
+@font-face { font-family: "Anton"; src: url("assets/fonts/Anton-Regular.ttf"); }
+@font-face { font-family: "Poppins"; font-weight: 700; src: url("assets/fonts/Poppins-Bold.ttf"); }
+@font-face { font-family: "Poppins"; font-weight: 800; src: url("assets/fonts/Poppins-ExtraBold.ttf"); }
+@font-face { font-family: "Poppins"; font-weight: 900; src: url("assets/fonts/Poppins-Black.ttf"); }
+:root {
+  --navy: #071a4a; --blue: #0a5cff; --sky: #2ec5ff; --gold: #ffd23f; --gold-d: #c27a00;
+  --red: #ff2442; --pink: #ff3ea5; --green: #20c95a; --ink: #fff;
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html, body { width: 1080px; height: 1920px; overflow: hidden; background: var(--navy); }
+#root { position: relative; width: 1080px; height: 1920px; overflow: hidden; font-family: "Poppins", sans-serif; color: var(--ink); }
+.layer, .scene { position: absolute; inset: 0; }
+.scene { pointer-events: none; }
+
+/* ---------- background */
+#bg-blue { background: radial-gradient(120% 75% at 50% 62%, #1e7bff 0%, #0b3fc4 38%, #071a4a 78%); }
+#bg-red  { background: radial-gradient(120% 75% at 50% 62%, #ff4b3a 0%, #c4102b 40%, #3d0414 80%); opacity: 0; }
+#rays { left: -460px; top: -40px; width: 2000px; height: 2000px; position: absolute;
+  background: repeating-conic-gradient(from 0deg, rgba(255,255,255,.10) 0deg 7deg, rgba(255,255,255,0) 7deg 18deg);
+  border-radius: 50%; -webkit-mask: radial-gradient(circle, #000 0%, #000 30%, transparent 70%); mask: radial-gradient(circle, #000 0%, #000 30%, transparent 70%); }
+#grid { background-image: linear-gradient(rgba(255,255,255,.06) 2px, transparent 2px), linear-gradient(90deg, rgba(255,255,255,.06) 2px, transparent 2px);
+  background-size: 90px 90px; -webkit-mask: linear-gradient(#000 0%, transparent 55%); mask: linear-gradient(#000 0%, transparent 55%); }
+#beat { background: radial-gradient(60% 40% at 50% 70%, rgba(120,200,255,.55), transparent 70%); opacity: 0; mix-blend-mode: screen; }
+.dot { position: absolute; border-radius: 50%; background: #fff; }
+#vignette { background: radial-gradient(130% 90% at 50% 50%, transparent 55%, rgba(0,0,20,.55) 100%); }
+
+/* ---------- text styles */
+.anton { font-family: "Anton", sans-serif; font-weight: 400; letter-spacing: .01em; line-height: .9; }
+.center { position: absolute; left: 0; right: 0; text-align: center; }
+.stroke { -webkit-text-stroke: 10px var(--navy); paint-order: stroke fill; }
+.gold { color: var(--gold); -webkit-text-stroke: 12px #3a1c00; paint-order: stroke fill;
+  text-shadow: 0 8px 0 #b86a00, 0 16px 0 #6b3500, 0 26px 40px rgba(0,0,0,.55); }
+.white3d { color: #fff; -webkit-text-stroke: 10px var(--navy); paint-order: stroke fill; text-shadow: 0 8px 0 #0b2a7a, 0 18px 30px rgba(0,0,0,.45); }
+.pill { position: absolute; left: 50%; transform: translateX(-50%); padding: 14px 44px; border-radius: 999px; white-space: nowrap;
+  font-weight: 900; font-size: 64px; background: #fff; color: var(--navy); box-shadow: 0 10px 0 rgba(0,0,0,.25); }
+
+/* ---------- S1 last call */
+#lc-band { position: absolute; left: -100px; width: 1280px; top: 300px; height: 620px; background: var(--red); transform: rotate(-6deg);
+  box-shadow: 0 20px 0 #8a0018, 0 40px 80px rgba(0,0,0,.5); }
+#lc-last { top: 330px; font-size: 300px; }
+#lc-call { top: 590px; font-size: 330px; }
+.tape { position: absolute; left: -200px; width: 1480px; height: 86px; overflow: hidden;
+  background: repeating-linear-gradient(45deg, #ffd23f 0 46px, #111 46px 92px); box-shadow: 0 8px 20px rgba(0,0,0,.4); }
+.tape span { position: absolute; top: 50%; left: 0; transform: translateY(-50%); white-space: nowrap; font-family: "Anton"; font-size: 54px; color: #fff;
+  -webkit-text-stroke: 8px #111; paint-order: stroke fill; letter-spacing: .08em; }
+#warn { position: absolute; left: 50%; top: 170px; width: 150px; margin-left: -75px; }
+
+/* ---------- S2 price */
+#p-semua { top: 190px; font-size: 140px; }
+#p-coway { top: 318px; font-size: 170px; font-family: "Poppins"; font-weight: 900; letter-spacing: -.02em; color: #fff;
+  -webkit-text-stroke: 0; text-shadow: 0 0 40px rgba(46,197,255,.9), 0 10px 0 #0b2a7a; }
+#p-hanya { top: 538px; font-size: 80px; color: var(--gold); }
+#p-rm20 { top: 615px; font-size: 360px; }
+#p-sebulan { top: 925px; font-size: 62px; background: var(--pink); color: #fff; transform: translateX(-50%) rotate(-4deg); }
+#ring { position: absolute; left: 540px; top: 830px; width: 200px; height: 200px; margin: -100px 0 0 -100px; border-radius: 50%;
+  border: 18px solid var(--gold); opacity: 0; }
+
+/* ---------- S3 product grid */
+#g-head { top: 158px; font-size: 76px; }
+#g-head b { color: var(--gold); }
+.card { position: absolute; width: 470px; height: 160px; border-radius: 34px; background: #fff; color: var(--navy);
+  display: flex; align-items: center; gap: 18px; padding: 0 20px; box-shadow: 0 12px 0 rgba(4,20,70,.45), 0 24px 40px rgba(0,0,0,.25); }
+.card .ic { flex: 0 0 120px; height: 120px; border-radius: 28px; display: flex; align-items: center; justify-content: center; }
+.card .ic svg { width: 96px; height: 96px; }
+.card .lb { font-weight: 900; font-size: 44px; line-height: 1.0; letter-spacing: -.01em; }
+.card .tick { position: absolute; right: -14px; top: -16px; width: 64px; height: 64px; border-radius: 50%; background: var(--green);
+  border: 6px solid #fff; display: flex; align-items: center; justify-content: center; box-shadow: 0 6px 12px rgba(0,0,0,.3); }
+
+/* ---------- S4 all RM20 je */
+#y-ya { top: 230px; font-size: 150px; }
+#stamp { position: absolute; left: 540px; top: 640px; width: 880px; height: 520px; margin: -260px 0 0 -440px; }
+#stamp .disc { position: absolute; inset: 0; border-radius: 60px; background: linear-gradient(160deg, #ffe46b, #ffb800 60%, #ff8a00);
+  border: 14px solid #fff; box-shadow: 0 18px 0 #a85400, 0 40px 80px rgba(0,0,0,.5); transform: rotate(-5deg); }
+#stamp .big { top: 40px; font-size: 330px; color: var(--red); -webkit-text-stroke: 12px #fff; paint-order: stroke fill; text-shadow: 0 10px 0 #7a0012; transform: rotate(-5deg); }
+#stamp .sub { top: 380px; font-size: 64px; font-weight: 900; color: var(--navy); transform: rotate(-5deg); }
+#je { position: absolute; left: 790px; top: 300px; font-size: 230px; color: #fff; -webkit-text-stroke: 12px var(--red); paint-order: stroke fill;
+  text-shadow: 0 10px 0 #7a0012, 0 20px 40px rgba(0,0,0,.4); transform: rotate(12deg); }
+
+/* ---------- S5 urgency */
+#clock { position: absolute; left: 540px; top: 330px; width: 280px; height: 280px; margin: -140px 0 0 -140px; }
+#u-tapi { top: 500px; font-size: 130px; }
+#u-tawaran { top: 640px; font-size: 96px; font-weight: 900; font-family: "Poppins"; }
+#u-sahaja { position: absolute; left: 540px; top: 870px; padding: 6px 50px 18px; margin-left: 0;
+  background: var(--gold); color: var(--red); font-size: 118px; border-radius: 26px; white-space: nowrap; -webkit-text-stroke: 0;
+  box-shadow: 0 14px 0 #9c5a00, 0 30px 60px rgba(0,0,0,.45); }
+
+/* ---------- S6 CTA */
+#bubble { position: absolute; left: 70px; top: 175px; width: 940px; height: 170px; border-radius: 48px 48px 48px 10px; background: #0b8a3e;
+  display: flex; align-items: center; gap: 26px; padding: 0 36px; box-shadow: 0 12px 0 #05501f, 0 26px 50px rgba(0,0,0,.35); }
+#bubble .chat { flex: 0 0 110px; height: 110px; border-radius: 50%; background: #fff; display: flex; align-items: center; justify-content: center; }
+#bubble .txt { font-weight: 900; font-size: 56px; line-height: 1; white-space: nowrap; -webkit-text-stroke: 6px #053d1b; paint-order: stroke fill; }
+#bubble .txt span { display: inline-block; opacity: 0; }
+#handle { top: 392px; font-size: 92px; padding: 10px 56px 18px; background: linear-gradient(90deg, var(--pink), #8a5bff 55%, var(--sky)); color: #fff;
+  border: 8px solid #fff; box-shadow: 0 12px 0 rgba(0,0,0,.3); }
+#phone { position: absolute; left: 50px; top: 575px; width: 980px; height: 220px; border-radius: 44px; background: #fff;
+  display: flex; align-items: center; padding: 0 24px; gap: 18px; box-shadow: 0 14px 0 #0b2a7a, 0 30px 60px rgba(0,0,0,.4); }
+#phone .ph { flex: 0 0 124px; height: 124px; border-radius: 36px; background: var(--blue); display: flex; align-items: center; justify-content: center; }
+#digits { flex: 1; text-align: center; font-family: "Anton"; font-size: 112px; line-height: 1; color: var(--navy); white-space: nowrap; letter-spacing: 0; }
+#digits span { display: inline-block; opacity: 0; }
+#digits .gap { width: 24px; }
+#late { position: absolute; left: -40px; width: 1160px; top: 845px; height: 180px; background: var(--red); transform: rotate(-3deg);
+  box-shadow: 0 14px 0 #7a0012, 0 30px 60px rgba(0,0,0,.45); overflow: hidden; }
+#late .t { position: absolute; left: 0; right: 0; top: 32px; text-align: center; font-family: "Anton"; font-size: 112px; line-height: 1; white-space: nowrap;
+  color: #fff; -webkit-text-stroke: 8px #5a000c; paint-order: stroke fill; }
+#late .shine { position: absolute; top: -40px; left: -300px; width: 180px; height: 300px; background: linear-gradient(90deg, transparent, rgba(255,255,255,.7), transparent); transform: rotate(18deg); }
+
+/* ---------- Epy */
+#epy { position: absolute; left: 110px; top: 1105px; width: 860px; height: 894px; transform-origin: 50% 100%; }
+#face { position: absolute; left: 0; top: 0; width: 860px; height: 894px; transform-origin: 50% 100%; }
+#epy img { position: absolute; left: 0; top: 0; width: 860px; height: 894px; }
+#mouth { position: absolute; left: 356.6px; top: 409px; width: 195.8px; height: 104.9px; background: url("assets/mouth-sprite.png") 0 0 / 100% 300% no-repeat; opacity: 0; }
+#epy-glow { position: absolute; left: 140px; top: 1080px; width: 800px; height: 800px; border-radius: 50%;
+  background: radial-gradient(circle, rgba(140,220,255,.55), transparent 65%); }
+
+/* ---------- captions */
+#caps { position: absolute; left: 0; right: 0; top: 1010px; height: 110px; }
+.cap { position: absolute; left: 40px; right: 40px; top: 0; text-align: center; white-space: nowrap; opacity: 0; }
+.cap span { display: inline-block; margin: 0 15px; font-weight: 900; font-size: 60px; color: #fff; -webkit-text-stroke: 9px #000; paint-order: stroke fill;
+  text-shadow: 0 6px 0 rgba(0,0,0,.5); }
+
+#flash { background: #fff; opacity: 0; }
+.fx { position: absolute; left: 0; top: 0; }
+</style>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="__TOTAL__" data-width="1080" data-height="1920">
+  <audio id="mix" src="assets/mix.wav" data-start="0" data-duration="__TOTAL__" data-volume="1"></audio>
+
+  <div id="bg" class="layer">
+    <div id="bg-blue" class="layer"></div>
+    <div id="bg-red" class="layer"></div>
+    <div id="rays"></div>
+    <div id="grid" class="layer"></div>
+    <div id="dots" class="layer"></div>
+    <div id="beat" class="layer"></div>
+  </div>
+
+  <div id="cam" class="layer">
+    <!-- S1: LAST CALL -->
+    <div id="s1" class="scene clip" data-start="0" data-duration="__S1D__">
+      <div class="tape" data-layout-ignore id="tape1" style="top:118px; transform:rotate(-3deg)"><span>LAST CALL • LAST CALL • LAST CALL • LAST CALL • LAST CALL • LAST CALL • LAST CALL •</span></div>
+      <div id="lc-band"></div>
+      <div id="lc-last" class="center anton white3d">LAST</div>
+      <div id="lc-call" class="center anton gold">CALL!</div>
+      <div id="lc-bulan" class="pill" style="top:905px; background:var(--gold); font-size:70px;">untuk bulan ni!</div>
+    </div>
+
+    <!-- S2: SEMUA PRODUK COWAY HANYA RM20 SEBULAN -->
+    <div id="s2" class="scene clip" data-start="__S2S__" data-duration="__S2D__">
+      <div id="p-semua" class="center anton white3d">SEMUA PRODUK</div>
+      <div id="p-coway" class="center">coway</div>
+      <div id="p-hanya" class="center anton stroke">HANYA</div>
+      <div id="ring"></div>
+      <div id="p-rm20" class="center anton gold">RM20</div>
+      <div id="p-sebulan" class="pill">/ SEBULAN</div>
+    </div>
+
+    <!-- S3: products -->
+    <div id="s3" class="scene clip" data-start="__S3S__" data-duration="__S3D__">
+      <div id="g-head" class="center anton white3d">SEMUA <b>RM20</b>/BULAN</div>
+      <div id="cards"></div>
+    </div>
+
+    <!-- S4: YA, SEMUA RM20 JE -->
+    <div id="s4" class="scene clip" data-start="__S4S__" data-duration="__S4D__">
+      <div id="y-ya" class="center anton white3d">YA, SEMUA!</div>
+      <div id="stamp" data-layout-allow-occlusion data-layout-allow-overlap><div class="disc"></div><div class="big center anton" data-layout-allow-occlusion>RM20</div><div class="sub center" data-layout-allow-occlusion>SEBULAN • SEMUA PRODUK</div></div>
+      <div id="je" class="anton">JE!</div>
+    </div>
+
+    <!-- S5: TAPI ... BULAN NI SAHAJA -->
+    <div id="s5" class="scene clip" data-start="__S5S__" data-duration="__S5D__">
+      <div class="tape" data-layout-ignore id="tape3" style="top:118px; transform:rotate(3deg)"><span>TAWARAN TERHAD • TAWARAN TERHAD • TAWARAN TERHAD • TAWARAN TERHAD • TAWARAN TERHAD •</span></div>
+      <svg id="clock" viewBox="0 0 100 100">
+        <circle cx="50" cy="54" r="40" fill="#fff" stroke="#111" stroke-width="5"/>
+        <rect x="44" y="4" width="12" height="9" rx="2" fill="#111"/>
+        <rect x="18" y="10" width="14" height="8" rx="3" fill="#111" transform="rotate(-35 25 14)"/>
+        <rect x="68" y="10" width="14" height="8" rx="3" fill="#111" transform="rotate(35 75 14)"/>
+        <g fill="#111"><rect x="48.5" y="18" width="3" height="7"/><rect x="48.5" y="83" width="3" height="7"/><rect x="14" y="52.5" width="7" height="3"/><rect x="79" y="52.5" width="7" height="3"/></g>
+        <path id="clock-wedge" d="M50 54 L50 18 A36 36 0 0 1 84 46 Z" fill="#ff2442" opacity=".85"/>
+        <g id="clock-hand"><rect x="48" y="22" width="4" height="34" rx="2" fill="#111"/></g>
+        <circle cx="50" cy="54" r="5" fill="#ff2442" stroke="#111" stroke-width="2"/>
+      </svg>
+      <div id="u-tapi" class="center anton white3d">TAPI...</div>
+      <div id="u-tawaran" class="center white3d">TAWARAN NI</div>
+      <div id="u-sahaja" class="anton">BULAN NI SAHAJA!</div>
+    </div>
+
+    <!-- S6: CTA -->
+    <div id="s6" class="scene clip" data-start="__S6S__" data-duration="__S6D__">
+      <div id="bubble">
+        <div class="chat"><svg viewBox="0 0 100 100" width="76" height="76"><path d="M50 12C28 12 11 27 11 46c0 9 4 17 10 23l-4 17 18-8c5 2 10 3 15 3 22 0 39-15 39-35S72 12 50 12z" fill="#20c95a"/><circle cx="33" cy="47" r="6" fill="#fff"/><circle cx="50" cy="47" r="6" fill="#fff"/><circle cx="67" cy="47" r="6" fill="#fff"/></svg></div>
+        <div class="txt"><span>MESEJ</span> <span>SAYA</span> <span>SEKARANG!</span></div>
+      </div>
+      <div id="handle" class="pill">@epyxcoway</div>
+      <div id="phone">
+        <div class="ph"><svg viewBox="0 0 100 100" width="84" height="84"><path d="M30 14c4-2 9 0 11 4l7 14c2 4 1 8-2 11l-6 5c4 9 11 16 20 20l5-6c3-3 7-4 11-2l14 7c4 2 6 7 4 11l-4 9c-2 5-8 8-13 7C44 89 11 56 6 23c-1-5 2-11 7-13z" fill="#fff"/></svg></div>
+        <div id="digits"></div>
+      </div>
+      <div id="late"><div class="t">SEBELUM TERLAMBAT!</div><div class="shine"></div></div>
+    </div>
+
+    <div id="epy-glow"></div>
+    <div id="epy">
+      <div id="face"><img src="assets/epy-cutout.png" alt="Epy" />
+      <div id="mouth"></div></div>
+    </div>
+    <div id="fxl" class="layer" data-layout-ignore></div>
+  </div>
+
+  <div id="caps"></div>
+  <div id="vignette" class="layer"></div>
+  <div id="flash" class="layer"></div>
+</div>
+
+<script>
+const D = /*__DATA__*/null;
+const T = D.T, TOTAL = D.total;
+const tl = gsap.timeline({ paused: true, defaults: { immediateRender: false } });
+const hide = (el) => tl.set(el, { autoAlpha: 0 }, 0);
+const $ = (s) => document.querySelector(s);
+
+// deterministic pseudo-random
+let seed = 20261211;
+const rnd = () => ((seed = (seed * 1664525 + 1013904223) >>> 0) / 4294967296);
+
+// ---------- helpers
+function slam(el, t, from = 2.6, rot = 0) {
+  hide(el);
+  tl.fromTo(el, { autoAlpha: 0, scale: from, rotation: rot - 8 }, { autoAlpha: 1, scale: 1, rotation: rot, duration: 0.3, ease: "back.out(2.2)" }, t);
+}
+function popIn(el, t, dur = 0.6) {
+  hide(el);
+  tl.fromTo(el, { autoAlpha: 0, scale: 0.2 }, { autoAlpha: 1, scale: 1, duration: dur, ease: "elastic.out(1, 0.55)" }, t);
+}
+function rise(el, t, dy = 120) {
+  hide(el);
+  tl.fromTo(el, { autoAlpha: 0, y: dy }, { autoAlpha: 1, y: 0, duration: 0.4, ease: "back.out(1.8)" }, t);
+}
+function punch(t, s = 1.07, shake = 22) {
+  tl.fromTo("#cam", { scale: s }, { scale: 1, duration: 0.45, ease: "power3.out" }, t);
+  const k = [shake, -shake * 0.8, shake * 0.55, -shake * 0.3, 0];
+  k.forEach((v, i) => tl.to("#cam", { x: v, y: -v * 0.6, duration: 0.045, ease: "none" }, t + i * 0.045));
+}
+function flash(t, a = 0.85) { tl.fromTo("#flash", { opacity: a }, { opacity: 0, duration: 0.32, ease: "power2.out" }, t); }
+function epyJump(t, h = 60) {
+  tl.to("#epy", { y: -h, scaleY: 1.04, scaleX: 0.97, duration: 0.14, ease: "power2.out" }, t);
+  tl.to("#epy", { y: 0, scaleY: 1, scaleX: 1, duration: 0.42, ease: "bounce.out" }, t + 0.14);
+}
+const fxl = $("#fxl");
+function burst(t, x, y, n, kind, spread = 520) {
+  for (let i = 0; i < n; i++) {
+    const e = document.createElement("div");
+    e.className = "fx";
+    const a = rnd() * Math.PI * 2, r = spread * (0.45 + rnd() * 0.75);
+    let w = 18 + rnd() * 18, h = w;
+    if (kind === "coin") {
+      w = h = 54 + rnd() * 30;
+      e.innerHTML = `<svg viewBox="0 0 100 100" width="${w}" height="${h}"><circle cx="50" cy="50" r="46" fill="#ffb800" stroke="#7a4200" stroke-width="6"/><circle cx="50" cy="50" r="34" fill="#ffd94a"/><text x="50" y="62" text-anchor="middle" font-family="Anton" font-size="34" fill="#a85a00">RM</text></svg>`;
+    } else if (kind === "confetti") {
+      const cols = ["#ffd23f", "#ff3ea5", "#2ec5ff", "#20c95a", "#ffffff", "#ff2442"];
+      w = 16 + rnd() * 14; h = w * (1.6 + rnd());
+      e.style.background = cols[i % cols.length]; e.style.borderRadius = "4px";
+    } else {
+      e.style.background = kind; e.style.borderRadius = "50%";
+    }
+    e.style.width = w + "px"; e.style.height = h + "px";
+    e.style.left = (x - w / 2) + "px"; e.style.top = (y - h / 2) + "px";
+    e.style.opacity = 0;
+    fxl.appendChild(e);
+    const dx = Math.cos(a) * r, dy = Math.sin(a) * r * 0.85;
+    const dur = 0.9 + rnd() * 0.6;
+    tl.set(e, { opacity: 0 }, 0);
+    tl.set(e, { opacity: 1 }, t);
+    tl.fromTo(e, { x: 0, y: 0, scale: 0.3, rotation: 0 },
+      { x: dx, y: dy + 360 * (kind === "confetti" || kind === "coin" ? 1 : 0.3), scale: 1, rotation: (rnd() - 0.5) * 720, duration: dur, ease: "power2.out" }, t);
+    tl.to(e, { opacity: 0, duration: 0.3, ease: "none" }, t + dur - 0.3);
+  }
+}
+function sceneOut(sel, t) { tl.to(sel, { autoAlpha: 0, scale: 1.12, duration: 0.18, ease: "power2.in" }, t - 0.18); }
+
+// ---------- background life
+tl.fromTo("#rays", { rotation: 0 }, { rotation: 140, duration: TOTAL, ease: "none" }, 0);
+tl.fromTo("#grid", { backgroundPositionY: "0px" }, { backgroundPositionY: "900px", duration: TOTAL, ease: "none" }, 0);
+const dots = $("#dots");
+for (let i = 0; i < 34; i++) {
+  const e = document.createElement("div"); e.className = "dot";
+  const s = 4 + rnd() * 10; e.style.width = e.style.height = s + "px";
+  e.style.left = (rnd() * 1080) + "px"; e.style.top = (rnd() * 1920) + "px"; e.style.opacity = 0.15 + rnd() * 0.45;
+  dots.appendChild(e);
+  tl.fromTo(e, { y: 0 }, { y: -(300 + rnd() * 500), x: (rnd() - 0.5) * 120, duration: TOTAL, ease: "none" }, 0);
+}
+D.beats.forEach((b) => tl.fromTo("#beat", { opacity: 0.85 }, { opacity: 0, duration: 0.4, ease: "power2.out" }, b));
+D.beats.forEach((b, i) => { if (i % 2 === 0) tl.fromTo("#rays", { scale: 1.06 }, { scale: 1, duration: 0.45, ease: "power2.out" }, b); });
+// red mood for LAST CALL and the urgency scene
+tl.set("#bg-red", { opacity: 1 }, 0);
+tl.to("#bg-red", { opacity: 0, duration: 0.3 }, T.semua - 0.15);
+tl.to("#bg-red", { opacity: 1, duration: 0.25 }, T.tapi - 0.05);
+tl.to("#bg-red", { opacity: 0, duration: 0.3 }, T.mesej - 0.2);
+
+// ---------- Epy entrance + idle + lip sync
+tl.set("#epy", { y: 900 }, 0); tl.set("#epy-glow", { opacity: 0 }, 0);
+tl.fromTo("#epy", { y: 900, rotation: -8 }, { y: 0, rotation: 0, duration: 0.7, ease: "back.out(1.6)" }, 0.05);
+tl.fromTo("#epy-glow", { opacity: 0, scale: 0.6 }, { opacity: 1, scale: 1, duration: 0.8 }, 0.1);
+tl.fromTo("#epy-glow", { scale: 1 }, { scale: 1.12, duration: 0.47, ease: "sine.inOut", repeat: Math.floor(TOTAL / 0.47) - 2, yoyo: true }, 0.9);
+// head bob that follows the loudness of the voice (talking energy)
+{
+  const L = D.level, fps = D.fps, step = 3;
+  for (let i = 30; i + step < L.length; i += step) {
+    const lv = Math.min(1.2, L[i]);
+    const sway = Math.sin(i / fps * 2.2) * 1.6;
+    tl.to("#face", { rotation: sway + lv * 1.4, y: -lv * 14, duration: step / fps, ease: "sine.inOut" }, i / fps);
+  }
+}
+{
+  const V = D.visemes, fps = D.fps, pos = ["0% 0%", "0% 50%", "0% 100%"];
+  let prev = -1;
+  for (let i = 0; i < V.length; i++) {
+    if (V[i] === prev) continue;
+    const t = i / fps;
+    if (V[i] === 0) tl.set("#mouth", { opacity: 0 }, t);
+    else tl.set("#mouth", { opacity: 1, backgroundPosition: pos[V[i] - 1] }, t);
+    prev = V[i];
+  }
+}
+
+// ---------- S1 LAST CALL
+flash(0.0, 1);
+punch(0.3, 1.12, 30);
+tl.set("#lc-band", { scaleX: 0, transformOrigin: "0% 50%" }, 0); tl.fromTo("#lc-band", { scaleX: 0, transformOrigin: "0% 50%" }, { scaleX: 1, duration: 0.3, ease: "power4.out" }, 0.0);
+slam("#lc-last", T.last, 3);
+slam("#lc-call", T.call, 3, -2);
+punch(T.call, 1.08, 26);
+hide("#tape1"); tl.fromTo("#tape1", { autoAlpha: 0, x: -400 }, { autoAlpha: 1, x: 0, duration: 0.3, ease: "power3.out" }, 0.05);
+tl.fromTo("#tape1 span", { x: 0 }, { x: -420, duration: 2, ease: "none" }, 0);
+popIn("#lc-bulan", T.bulan - 0.1);
+tl.fromTo("#lc-call", { textShadow: "0 8px 0 #b86a00, 0 16px 0 #6b3500, 0 26px 40px rgba(0,0,0,.55)" },
+  { textShadow: "0 8px 0 #b86a00, 0 16px 0 #6b3500, 0 0 90px rgba(255,230,80,1)", duration: 0.2, repeat: 5, yoyo: true }, T.call + 0.3);
+sceneOut("#s1", T.semua);
+
+// ---------- S2 price
+slam("#p-semua", T.semua, 2.2);
+hide("#p-coway"); tl.fromTo("#p-coway", { autoAlpha: 0, y: 80, scale: 0.6 }, { autoAlpha: 1, y: 0, scale: 1, duration: 0.45, ease: "back.out(2.5)" }, T.coway - 0.05);
+rise("#p-hanya", T.hanya - 0.05, 60);
+slam("#p-rm20", T.rm20a, 3.4);
+punch(T.rm20a, 1.12, 34); flash(T.rm20a, 0.7); epyJump(T.rm20a, 70);
+tl.fromTo("#ring", { opacity: 1, scale: 0.4 }, { opacity: 0, scale: 6, duration: 0.7, ease: "power2.out" }, T.rm20a);
+burst(T.rm20a + 0.02, 540, 820, 18, "coin", 600);
+tl.fromTo("#p-rm20", { y: 0 }, { y: -10, duration: 0.25, repeat: 3, yoyo: true, ease: "sine.inOut" }, T.rm20a + 0.35);
+popIn("#p-sebulan", T.sebulan - 0.05);
+sceneOut("#s2", T.massage);
+
+// ---------- S3 product grid
+const PRODUCTS = D.products;
+const cards = $("#cards");
+PRODUCTS.forEach((p, i) => {
+  const c = document.createElement("div"); c.className = "card";
+  const col = i % 2, row = Math.floor(i / 2);
+  c.style.left = (55 + col * 500) + "px"; c.style.top = (270 + row * 182) + "px";
+  c.innerHTML = `<div class="ic" style="background:${p.bg}">${p.svg}</div><div class="lb">${p.label}</div>
+    <div class="tick"><svg viewBox="0 0 24 24" width="34" height="34"><path d="M4 12.5l5 5L20 6.5" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg></div>`;
+  cards.appendChild(c);
+  const t = p.t - 0.08;
+  hide(c); tl.set(c.querySelector('.tick'), { scale: 0 }, 0);
+  tl.fromTo(c, { autoAlpha: 0, scale: 0.2, rotation: col ? 14 : -14, x: col ? 260 : -260 },
+    { autoAlpha: 1, scale: 1, rotation: 0, x: 0, duration: 0.55, ease: "back.out(2)" }, t);
+  tl.fromTo(c.querySelector(".tick"), { scale: 0 }, { scale: 1, duration: 0.35, ease: "back.out(3)" }, t + 0.3);
+  tl.fromTo(c.querySelector(".ic svg"), { rotation: -20, scale: 0.6 }, { rotation: 0, scale: 1, duration: 0.6, ease: "elastic.out(1,0.5)" }, t + 0.1);
+  // collapse into the stamp on "Ya"
+  tl.to(c, { x: 540 - (55 + col * 500 + 235), y: 640 - (270 + row * 182 + 80), scale: 0.15, rotation: (i - 4) * 25, autoAlpha: 0,
+    duration: 0.38, ease: "power3.in" }, T.ya - 0.32 + i * 0.012);
+});
+slam("#g-head", T.massage - 0.05, 1.8);
+tl.to("#g-head", { scale: 1.06, duration: 0.235, repeat: 13, yoyo: true, ease: "sine.inOut" }, T.massage + 0.3);
+tl.to("#g-head", { autoAlpha: 0, duration: 0.2 }, T.ya - 0.25);
+
+// ---------- S4 YA SEMUA RM20 JE
+slam("#y-ya", T.ya, 2.4);
+hide("#stamp"); tl.fromTo("#stamp", { autoAlpha: 0, scale: 0.2, rotation: -30 }, { autoAlpha: 1, scale: 0.55, rotation: -10, duration: 0.3, ease: "back.out(2)" }, T.ya + 0.05);
+tl.to("#stamp", { scale: 1, rotation: 0, duration: 0.25, ease: "back.out(3)" }, T.rm20b - 0.05);
+punch(T.rm20b, 1.14, 36); flash(T.rm20b, 0.8); epyJump(T.rm20b, 80);
+burst(T.rm20b, 540, 640, 40, "confetti", 700);
+burst(T.rm20b + 0.05, 540, 640, 12, "coin", 560);
+slam("#je", T.je - 0.05, 3, 12);
+punch(T.je, 1.05, 14);
+sceneOut("#s4", T.tapi);
+
+// ---------- S5 urgency
+hide("#tape3"); tl.fromTo("#tape3", { autoAlpha: 0, x: 400 }, { autoAlpha: 1, x: 0, duration: 0.3, ease: "power3.out" }, T.tapi);
+tl.fromTo("#tape3 span", { x: -420 }, { x: 0, duration: 2.6, ease: "none" }, T.tapi);
+popIn("#clock", T.tapi - 0.05);
+tl.fromTo("#clock-hand", { rotation: 0, transformOrigin: "50px 54px" }, { rotation: 720, duration: T.mesej - T.tapi, ease: "none" }, T.tapi);
+tl.fromTo("#clock", { rotation: -6 }, { rotation: 6, duration: 0.117, repeat: 19, yoyo: true, ease: "sine.inOut" }, T.tapi + 0.2);
+slam("#u-tapi", T.tapi, 2.2);
+punch(T.tapi, 1.06, 18);
+rise("#u-tawaran", T.tawaran - 0.05);
+hide("#u-sahaja"); tl.fromTo("#u-sahaja", { autoAlpha: 0, scale: 3, rotation: -14, xPercent: -50 }, { autoAlpha: 1, scale: 1, rotation: -4, xPercent: -50, duration: 0.32, ease: "back.out(2.2)" }, T.bulan2 - 0.05);
+punch(T.sahaja, 1.08, 26); flash(T.sahaja, 0.5);
+tl.to("#u-sahaja", { scale: 1.07, duration: 0.12, repeat: 3, yoyo: true, ease: "sine.inOut" }, T.sahaja + 0.1);
+sceneOut("#s5", T.mesej);
+
+// ---------- S6 CTA
+hide("#bubble"); tl.fromTo("#bubble", { autoAlpha: 0, scale: 0.3, transformOrigin: "0% 100%" }, { autoAlpha: 1, scale: 1, duration: 0.5, ease: "back.out(2)" }, T.mesej - 0.15);
+punch(T.mesej, 1.05, 12);
+[T.mesej, T.saya, T.sekarang].forEach((t, i) => (hide(`#bubble .txt span:nth-child(${i + 1})`), tl.fromTo(`#bubble .txt span:nth-child(${i + 1})`, { autoAlpha: 0, y: 30 }, { autoAlpha: 1, y: 0, duration: 0.2, ease: "back.out(3)" }, t - 0.04)));
+hide("#handle"); tl.fromTo("#handle", { autoAlpha: 0, scale: 0.3 }, { autoAlpha: 1, scale: 1, duration: 0.55, ease: "elastic.out(1,0.55)" }, T.handle - 0.06);
+tl.fromTo("#handle", { boxShadow: "0 12px 0 rgba(0,0,0,.3), 0 0 0px rgba(255,62,165,0)" }, { boxShadow: "0 12px 0 rgba(0,0,0,.3), 0 0 70px rgba(255,62,165,.9)", duration: 0.3, repeat: 9, yoyo: true }, T.handle + 0.5);
+hide("#phone"); tl.fromTo("#phone", { autoAlpha: 0, y: 140 }, { autoAlpha: 1, y: 0, duration: 0.45, ease: "back.out(1.8)" }, T.di - 0.25);
+const digits = $("#digits");
+const NUM = "011-5110 9343";
+let di = 0;
+[...NUM].forEach((ch) => {
+  const s = document.createElement("span");
+  if (ch === " ") { s.className = "gap"; s.innerHTML = "&nbsp;"; digits.appendChild(s); return; }
+  s.textContent = ch; digits.appendChild(s);
+  const t = ch === "-" ? D.digits[3] - 0.08 : D.digits[di++];
+  hide(s);
+  tl.fromTo(s, { autoAlpha: 0, y: -60, scale: 1.8 }, { autoAlpha: 1, y: 0, scale: 1, duration: 0.22, ease: "back.out(3)" }, t - 0.03);
+});
+tl.fromTo("#phone .ph", { rotation: -12 }, { rotation: 12, duration: 0.08, repeat: 11, yoyo: true, ease: "sine.inOut" }, T.di - 0.1);
+tl.to("#phone .ph", { rotation: 0, duration: 0.1 }, T.di + 0.9);
+hide("#late"); tl.fromTo("#late", { autoAlpha: 0, scaleX: 0, transformOrigin: "50% 50%" }, { autoAlpha: 1, scaleX: 1, duration: 0.3, ease: "power4.out" }, T.sebelum - 0.1);
+hide("#late .t"); tl.fromTo("#late .t", { scale: 2.2, autoAlpha: 0 }, { scale: 1, autoAlpha: 1, duration: 0.3, ease: "back.out(2)" }, T.sebelum - 0.02);
+punch(T.terlambat, 1.12, 34); flash(T.terlambat, 0.75); epyJump(T.terlambat, 80);
+burst(T.terlambat, 540, 935, 44, "confetti", 760);
+tl.fromTo("#late .shine", { x: 0 }, { x: 1700, duration: 0.7, ease: "power2.inOut", repeat: 2, repeatDelay: 0.25 }, T.terlambat + 0.1);
+tl.fromTo("#phone", { scale: 1 }, { scale: 1.04, duration: 0.25, repeat: 5, yoyo: true, ease: "sine.inOut" }, T.terlambat + 0.3);
+tl.to("#cam", { scale: 1.04, duration: TOTAL - T.terlambat - 0.5, ease: "sine.inOut" }, T.terlambat + 0.5);
+
+// ---------- captions (word-by-word highlight)
+const caps = $("#caps");
+D.phrases.forEach((ph) => {
+  const c = document.createElement("div"); c.className = "cap"; caps.appendChild(c);
+  ph.words.forEach((w) => { const s = document.createElement("span"); s.textContent = w.w; c.appendChild(s); w.el = s; });
+  hide(c);
+  tl.fromTo(c, { autoAlpha: 0, scale: 0.7, y: 20 }, { autoAlpha: 1, scale: 1, y: 0, duration: 0.14, ease: "back.out(2.5)" }, ph.s);
+  tl.to(c, { autoAlpha: 0, duration: 0.08 }, ph.e);
+  ph.words.forEach((w) => {
+    tl.fromTo(w.el, { color: "#ffffff", scale: 1 }, { color: "#ffd23f", scale: 1.08, duration: 0.08, ease: "power2.out" }, w.s);
+    tl.to(w.el, { color: "#ffffff", scale: 1, duration: 0.08 }, w.n);
+  });
+});
+
+window.__timelines = window.__timelines || {};
+window.__timelines["main"] = tl;
+tl.seek(0.02, false); tl.seek(0, false);
+</script>
+</body>
+</html>
