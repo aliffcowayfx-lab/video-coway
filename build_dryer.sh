@@ -13,6 +13,7 @@ mux() {  # $1 audio wav, $2 output
 }
 mux output/_dryer_mix.wav output/dryer-4-mod.mp4                  # voice + music + SFX
 mux output/_dryer_voice.wav output/dryer-4-mod_suara-sahaja.mp4   # voice only
+python3 video/dryer_thumbnail.py   # designed TikTok cover
 python3 video/dryer_render.py --still 2.6 output/dryer-4-mod-cover.jpg
 rm -f output/_dryer_video_only.mp4 output/_dryer_video_enc.mp4 output/_dryer_mix.wav output/_dryer_voice.wav
 ls -lh output/dryer-*

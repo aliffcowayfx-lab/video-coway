@@ -42,7 +42,8 @@ A 45-second vertical explainer (1080×1920, 30 fps) for the dryer modes **Cupboa
 |---|---|
 | `output/dryer-4-mod.mp4` | Final video: voice + music + sound effects |
 | `output/dryer-4-mod_suara-sahaja.mp4` | Same video, voice only (add your own trending sound in the app) |
-| `output/dryer-4-mod-cover.jpg` | Cover frame |
+| `output/dryer-thumbnail-tiktok.jpg` | Designed TikTok cover (key text inside the 3:4 profile-grid crop) |
+| `output/dryer-4-mod-cover.jpg` | Plain frame from the video |
 | `video/dryer_skrip.md` | The voiceover script, with timings per scene |
 
 - `video/dryer_render.py`: scenes (hook, overview, one scene per mode with an animated illustration,
