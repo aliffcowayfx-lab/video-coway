@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Render the Coway dryer-modes explainer (1080x1920, 30 fps, 44 s): Cupboard, Wearable,
-Easy Iron and Anti-Wrinkle. Text-driven (no voiceover), drawn with Skia.
+Easy Iron and Anti-Wrinkle. Drawn with Skia and timed to assets/dryer-voiceover.mp3
+(word times from a Whisper transcript, see VOICE below).
 
     python3 video/dryer_render.py                       # -> output/_dryer_video_only.mp4
     python3 video/dryer_render.py --still 9.5 a.png     # one frame, for checking
@@ -20,15 +21,20 @@ from render import (CX, FPS, GOLD, INK, TEAL, WHITE, YELLOW, H, P, W, clamp, col
                     pop, prog, rrect, soft_circle, sparkle, text, tw)
 
 REPO = R.REPO
-DUR = 44.0
+DUR = 45.0
 NFRAMES = int(round(DUR * FPS))
 L, RT = 90, 990  # content margins (keeps clear of the TikTok side buttons)
 
 # ------------------------------------------------------------------ timeline
-T_HOOK, T_OVER, T_M1, T_M2, T_M3, T_M4, T_SUM, T_CTA = 0.0, 3.6, 6.4, 13.6, 20.8, 28.0, 35.2, 40.6
+T_HOOK, T_OVER, T_M1, T_M2, T_M3, T_M4, T_SUM, T_CTA = 0.0, 3.3, 4.95, 12.9, 19.5, 27.85, 35.35, 39.75
 MODE_T = [T_M1, T_M2, T_M3, T_M4]
-# inside a mode scene (seconds from its start)
-K_CHIP, K_TITLE, K_SUB, K_ILL, K_METER, K_B1, K_B2 = 0.05, 0.18, 0.5, 0.6, 2.0, 3.0, 4.3
+# when the voice says, in each mode: "Mod N" / the mode name / first point / second point
+VOICE = [(5.0, 6.28, 7.04, 10.18), (12.94, 14.32, 15.06, 16.88), (19.54, 20.94, 22.0, 25.64),
+         (27.88, 29.26, 29.98, 32.98)]
+# the same, as seconds from each mode scene's start
+KK = [dict(chip=c - t0, title=ti - t0, sub=ti - t0 + 0.3, ill=ti - t0 + 0.25, meter=b1 - t0 - 0.25,
+           b1=b1 - t0, b2=b2 - t0) for t0, (c, ti, b1, b2) in zip(MODE_T, VOICE)]
+K_ILL = 0.6  # illustrations are written as if they start 0.6 s into their scene; make_mode shifts them
 
 MODES = [
     dict(name="CUPBOARD", sub="KERING ALMARI", col="#4DB2FF", bg=("#0E3A66", "#04101E"), dry=1.0,
@@ -64,12 +70,36 @@ PARTS = [(_rng.uniform(0, W), _rng.uniform(0, H), _rng.uniform(5, 26), _rng.unif
           _rng.uniform(25, 70), _rng.uniform(0, 6.28)) for _ in range(36)]
 
 
+def load_env():
+    """Voice loudness per video frame, 0..1."""
+    raw = subprocess.run(["ffmpeg", "-loglevel", "error", "-i", os.path.join(REPO, "assets", "dryer-voiceover.mp3"),
+                          "-ac", "1", "-ar", "16000", "-f", "f32le", "-"], capture_output=True, check=True).stdout
+    a = np.frombuffer(raw, np.float32)
+    hop = 16000 // FPS
+    rms = np.array([np.sqrt(np.mean(a[i * hop:(i + 1) * hop] ** 2)) if i * hop < len(a) else 0
+                    for i in range(NFRAMES)])
+    rms = rms / (np.percentile(rms[rms > 0], 95) + 1e-9)
+    out, v = np.zeros(NFRAMES), 0.0
+    for i, x in enumerate(np.clip(rms, 0, 1.2)):
+        v = x if x > v else v * 0.82 + x * 0.18
+        out[i] = v
+    return np.clip(out, 0, 1)
+
+
+ENV = load_env()
+
+
+def env(t):
+    return float(ENV[min(NFRAMES - 1, max(0, int(t * FPS)))])
+
+
 def draw_bg(c, t):
     top, bot, glow = palette(t)
     p = skia.Paint()
     p.setShader(skia.GradientShader.MakeLinear([skia.Point(0, 0), skia.Point(0, H)], [col(top), col(bot)]))
     c.drawRect(skia.Rect.MakeWH(W, H), p)
-    soft_circle(c, CX, 760, 820 + 40 * math.sin(t * 1.3), glow, 0.24)
+    e = env(t)
+    soft_circle(c, CX, 760, 780 + 40 * math.sin(t * 1.3) + 120 * e, glow, 0.2 + 0.18 * e)
     for x, y, r, a, sp, ph in PARTS:  # warm air bubbles drifting up
         yy = (y - t * sp) % (H + 100) - 50
         xx = x + math.sin(t * 0.8 + ph) * 34
@@ -92,8 +122,8 @@ def draw_overlay(c, t, frame):
             c.drawRect(skia.Rect.MakeWH(W, H), P(WHITE, a))
 
 
-FLASHES = [0.65] + MODE_T + [T_SUM]
-IMPACTS = [(0.65, 26)] + [(t + K_TITLE, 14) for t in MODE_T] + [(T_CTA + 0.2, 14)]
+FLASHES = [1.04] + MODE_T + [T_SUM]
+IMPACTS = [(1.04, 26)] + [(v[1], 14) for v in VOICE] + [(T_CTA + 0.77, 14)]
 
 
 def camera(t):
@@ -321,7 +351,7 @@ def mode_icon(c, i, x, y, s, colr, t=0.0):
 # ------------------------------------------------------------------ scenes
 def s_hook(c, t):
     spin = t * 520
-    sd = pop(t, 0.05, 0.5)
+    sd = pop(t, 0.0, 0.5)
     c.save()
     c.translate(CX, 930)
     c.scale(sd, sd)
@@ -330,7 +360,7 @@ def s_hook(c, t):
     c.restore()
     # mode icons orbiting the dryer
     for i, m in enumerate(MODES):
-        a = pop(t, 1.0 + i * 0.16, 0.4)
+        a = pop(t, 1.45 + i * 0.12, 0.4)
         if a <= 0:
             continue
         ang = math.radians(-150 + i * 100 + t * 14)
@@ -344,20 +374,20 @@ def s_hook(c, t):
         c.drawCircle(0, 0, 82, P(m["col"], stroke=8))
         mode_icon(c, i, 0, 0, 46, m["col"], t)
         c.restore()
-    text(c, "DRYER COWAY", CX, 250, 104, WHITE, "anton", stroke=14, shadow=1, scale=pop(t, 0.2))
-    s4 = pop(t, 0.65, 0.45)
+    text(c, "DRYER COWAY", CX, 250, 104, WHITE, "anton", stroke=14, shadow=1, scale=pop(t, 0.0))
+    s4 = pop(t, 1.04, 0.45)
     text(c, "ADA 4 MOD!", CX, 400, 176, YELLOW, "anton", stroke=18, shadow=1, glow=GOLD, scale=s4,
-         rot=-3 * (1 - clamp(t - 0.65)))
-    chip(c, CX, 1420, "KORANG GUNA YANG MANA?", WHITE, INK, 48, s=pop(t, 1.6))
+         rot=-3 * (1 - clamp(t - 1.04)))
+    chip(c, CX, 1420, "KORANG GUNA YANG MANA?", WHITE, INK, 48, s=pop(t, 2.0))
 
 
 def s_over(c, t):
     lt = t - T_OVER
-    text(c, "JOM KENAL", CX, 250, 120, WHITE, "anton", stroke=14, shadow=1, scale=pop(lt, 0.05))
-    text(c, "SATU-SATU", CX, 385, 120, YELLOW, "anton", stroke=14, shadow=1, glow=GOLD, scale=pop(lt, 0.2))
+    text(c, "JOM KENAL", CX, 250, 120, WHITE, "anton", stroke=14, shadow=1, scale=pop(lt, 0.1))
+    text(c, "SATU-SATU", CX, 385, 120, YELLOW, "anton", stroke=14, shadow=1, glow=GOLD, scale=pop(lt, 0.74))
     tw_, th = 420, 380
     for i, m in enumerate(MODES):
-        s = pop(lt, 0.45 + i * 0.28, 0.42)
+        s = pop(lt, 0.3 + i * 0.2, 0.42)
         if s <= 0:
             continue
         x = CX + (-1 if i % 2 == 0 else 1) * 228
@@ -380,15 +410,16 @@ def s_over(c, t):
 
 def mode_header(c, i, lt):
     m = MODES[i]
-    chip(c, CX, 205, f"MOD {i + 1} / 4", m["col"], INK, 40, s=pop(lt, K_CHIP))
+    chip(c, CX, 205, f"MOD {i + 1} / 4", m["col"], INK, 40, s=pop(lt, KK[i]["chip"]))
     nm = m["name"]
     size = min(176, 900 / (tw(nm, 176) / 176))
-    text(c, nm, CX, 345, size, m["col"], "anton", stroke=16, shadow=1, glow=m["col"], scale=pop(lt, K_TITLE, 0.45))
-    text(c, m["sub"], CX, 470, 60, WHITE, "black", stroke=10, shadow=1, scale=pop(lt, K_SUB))
+    text(c, nm, CX, 345, size, m["col"], "anton", stroke=16, shadow=1, glow=m["col"], scale=pop(lt, KK[i]["title"], 0.45))
+    text(c, m["sub"], CX, 470, 60, WHITE, "black", stroke=10, shadow=1, scale=pop(lt, KK[i]["sub"]))
 
 
 def meter(c, i, lt):
     m = MODES[i]
+    K_METER = KK[i]["meter"]
     a = eo(prog(lt, K_METER - 0.3, 0.35))
     if a <= 0.004:
         return
@@ -432,7 +463,7 @@ def meter(c, i, lt):
 def bullets(c, i, lt):
     m = MODES[i]
     for k, (l1, l2) in enumerate(m["b"]):
-        s = pop(lt, (K_B1, K_B2)[k], 0.4)
+        s = pop(lt, (KK[i]["b1"], KK[i]["b2"])[k], 0.4)
         if s <= 0:
             continue
         y = 1280 + k * 148
@@ -627,7 +658,7 @@ def make_mode(i):
     def scene(c, t):
         lt = t - MODE_T[i]
         mode_header(c, i, lt)
-        ILLS[i](c, lt)
+        ILLS[i](c, lt - KK[i]["ill"] + K_ILL)
         meter(c, i, lt)
         bullets(c, i, lt)
     return scene
@@ -660,14 +691,14 @@ def s_sum(c, t):
             rrect(c, bx, y - 46, bw_, 26, 13, P("#000000", 0.45))
             rrect(c, bx + 3, y - 43, (bw_ - 6) * m["dry"] * eo(prog(lt, 0.5 + i * 0.32, 0.7)), 20, 10, P(m["col"]))
         c.restore()
-    na = pop(lt, 2.0, 0.4)
+    na = pop(lt, 1.35, 0.4)
     text(c, "3 TAHAP KERING + 1 ANTI-KEDUT", CX, 1395, 46, YELLOW, "black", stroke=9, shadow=1, scale=na)
 
 
 def s_cta(c, t):
     lt = t - T_CTA
-    text(c, "PILIH IKUT", CX, 300, 140, WHITE, "anton", stroke=16, shadow=1, scale=pop(lt, 0.05))
-    text(c, "KEPERLUAN!", CX, 450, 160, YELLOW, "anton", stroke=16, shadow=1, glow=GOLD, scale=pop(lt, 0.2, 0.45))
+    text(c, "PILIH IKUT", CX, 300, 140, WHITE, "anton", stroke=16, shadow=1, scale=pop(lt, 0.03))
+    text(c, "KEPERLUAN!", CX, 450, 160, YELLOW, "anton", stroke=16, shadow=1, glow=GOLD, scale=pop(lt, 0.77, 0.45))
     d = pop(lt, 0.35, 0.5)
     c.save()
     c.translate(CX, 850)
@@ -678,8 +709,8 @@ def s_cta(c, t):
     for k in range(6):
         sparkle(c, CX + math.cos(k * 1.05 + lt) * 270, 860 + math.sin(k * 1.05 + lt) * 260, 20, "#FFF4C8",
                 0.5 + 0.5 * math.sin(lt * 4 + k), rot=lt * 60)
-    chip(c, CX, 1250, "SAVE VIDEO NI", TEAL, INK, 50, s=pop(lt, 0.9))
-    chip(c, CX, 1385, "KOMEN \"DRYER\" UNTUK INFO", WHITE, INK, 44, s=pop(lt, 1.4))
+    chip(c, CX, 1250, "SAVE VIDEO NI", TEAL, INK, 50, s=pop(lt, 1.55))
+    chip(c, CX, 1385, "KOMEN \"DRYER\" UNTUK INFO", WHITE, INK, 44, s=pop(lt, 2.83))
 
 
 SCENES = [(T_HOOK, T_OVER, s_hook), (T_OVER, T_M1, s_over)] + \

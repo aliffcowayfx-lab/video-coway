@@ -35,17 +35,21 @@ Fonts: Anton and Poppins (SIL Open Font License, from Google Fonts).
 
 # Video Dryer Coway — "Ada 4 Mod"
 
-A 44-second vertical explainer (1080×1920, 30 fps) for the dryer modes **Cupboard**, **Wearable**,
-**Easy Iron** and **Anti-Wrinkle**. Text-driven motion graphics with music and SFX, no voiceover.
+A 45-second vertical explainer (1080×1920, 30 fps) for the dryer modes **Cupboard**, **Wearable**,
+**Easy Iron** and **Anti-Wrinkle**, built from `assets/dryer-voiceover.mp3`.
 
 | File | What it is |
 |---|---|
-| `output/dryer-4-mod.mp4` | Final video: on-screen text + music + sound effects |
+| `output/dryer-4-mod.mp4` | Final video: voice + music + sound effects |
+| `output/dryer-4-mod_suara-sahaja.mp4` | Same video, voice only (add your own trending sound in the app) |
 | `output/dryer-4-mod-cover.jpg` | Cover frame |
-| `video/dryer_skrip.md` | Voiceover script timed to each scene, for recording your own voice |
+| `video/dryer_skrip.md` | The voiceover script, with timings per scene |
 
 - `video/dryer_render.py`: scenes (hook, overview, one scene per mode with an animated illustration,
-  dryness meter and two key points, summary, CTA). Times are in `T_*` and `K_*` at the top; mode text is in `MODES`.
-- `video/dryer_sound.py`: upbeat music bed and SFX (whooshes, pops, iron steam, drum rumble), all synthesised.
+  dryness meter and two key points, summary, CTA). The voiceover was transcribed with Whisper for word
+  times: scene starts are `T_*`, and `VOICE` holds when each mode's number, name and two points are
+  spoken, so each title and point pops in on its words. Mode text is in `MODES`.
+- `video/dryer_sound.py`: upbeat music bed and SFX (whooshes, pops, iron steam, drum rumble), all
+  synthesised and ducked under the voice.
 
 Rebuild: `./build_dryer.sh` · Preview one frame: `python3 video/dryer_render.py --still 9.5 frame.png`
