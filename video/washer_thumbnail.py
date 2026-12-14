@@ -4,7 +4,6 @@
 
     python3 video/washer_thumbnail.py   -> output/washer-dryer-thumbnail-tiktok.jpg
 """
-import math
 import os
 
 import numpy as np
@@ -36,15 +35,12 @@ def main():
 
     # calculator (left, behind) and washer (right, front)
     c.save()
-    c.translate(300, 1180)
-    c.rotate(-8)
+    c.translate(270, 1200)
+    c.rotate(-6)
     WD.calculator(c, 0, 0, 0.78, "RM144", RED)
     c.restore()
-    soft_circle(c, 720, 1180, 420, TEAL, 0.5)
-    WD.washer(c, 720, 1200, 0.78, 1.3)
-    for i in range(9):
-        a = -math.pi / 2 + (i - 4) * 0.32
-        WD.R.coin(c, 300 + math.cos(a) * 380, 1180 + math.sin(a) * 300, 34, rot=i)
+    soft_circle(c, 770, 1200, 420, TEAL, 0.5)
+    WD.washer(c, 770, 1230, 0.76, 1.3)
 
     # badge + headline
     c.save()
@@ -59,7 +55,7 @@ def main():
 
     # RM89 sticker
     c.save()
-    c.translate(880, 880)
+    c.translate(900, 990)
     c.rotate(10)
     WD.starburst(c, 0, 6, 135, 18, "#000000")
     WD.starburst(c, 0, 0, 135, 18, RED)
