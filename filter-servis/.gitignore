@@ -1,5 +1,5 @@
 assets/footage/
 .hyperframes/
-renders/
+renders/_*
 *.final.mp4
 .transcode-cache/

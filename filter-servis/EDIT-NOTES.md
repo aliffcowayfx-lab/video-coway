@@ -52,3 +52,8 @@ npx hyperframes render -q draft -o draft.mp4   # quick preview
 # FINAL (only once approved):
 npx hyperframes render -q delivery -o servis-filter-final.mp4
 ```
+
+## Final
+`renders/servis-filter-final.mp4`: 1080×1920, 30 fps, H.264 + AAC 192k, 17.9 s.
+Rendered with `-q delivery`, then audio raised +6 dB with a limiter (no video re-encode):
+measured −15.1 LUFS integrated, true peak −1.4 dBTP.
