@@ -1,0 +1,416 @@
+<!doctype html>
+<html
+  lang="ms"
+  data-resolution="portrait"
+  data-composition-variables='[
+    {"id":"hook1","type":"string","label":"Hook baris 1","default":"FILTER DAH"},
+    {"id":"hook2","type":"string","label":"Hook baris 2 (merah)","default":"JADI HITAM 😳"},
+    {"id":"ctx","type":"string","label":"Teks konteks","default":"Purifier ni duduk kawasan macam ni…"},
+    {"id":"cta","type":"string","label":"Soalan penutup","default":"Bila last servis purifier korang? 🤔"},
+    {"id":"cta_chip","type":"string","label":"CTA","default":"Komen “SERVIS” 👇"},
+    {"id":"handle","type":"string","label":"Handle","default":"@aliffcowayfx"}
+  ]'
+>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="assets/vendor/gsap.min.js"></script>
+    <style>
+      @font-face {
+        font-family: "Anton";
+        src: url("assets/fonts/Anton-Regular.ttf");
+      }
+      @font-face {
+        font-family: "Poppins HF";
+        src: url("assets/fonts/Poppins-ExtraBold.ttf");
+        font-weight: 800;
+      }
+      :root {
+        --ink: #ffffff;
+        --stroke: #0b0b0b;
+        --accent: #ffd60a; /* kuning: chip & garisan */
+        --alarm: #ff3b30; /* merah: "hitam" / kotor */
+        --fresh: #3ddc97; /* hijau: bersih */
+      }
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      html,
+      body {
+        width: 1080px;
+        height: 1920px;
+        overflow: hidden;
+        background: #000;
+      }
+      #root {
+        position: relative;
+        width: 1080px;
+        height: 1920px;
+        overflow: hidden;
+        font-family: "Anton", sans-serif;
+      }
+
+      /* ---------- footage: 3:4 source filled to 9:16 (1440x1920, cropped by --left) ---------- */
+      .cam {
+        position: absolute;
+        inset: 0;
+        overflow: hidden;
+        transform-origin: 50% 45%;
+      }
+      .cam video,
+      .cam img {
+        position: absolute;
+        top: 0;
+        width: 1440px;
+        height: 1920px;
+        object-fit: cover;
+      }
+
+      /* ---------- type ---------- */
+      .txt {
+        position: absolute;
+        left: 130px;
+        width: 760px;
+        text-align: center;
+        z-index: 50;
+      }
+      .big {
+        display: block;
+        font-family: "Anton", sans-serif;
+        font-size: 118px;
+        line-height: 1.02;
+        color: var(--ink);
+        text-transform: uppercase;
+        -webkit-text-stroke: 14px var(--stroke);
+        paint-order: stroke fill;
+        letter-spacing: 1px;
+      }
+      .mid {
+        display: block;
+        font-family: "Poppins HF", sans-serif;
+        font-weight: 800;
+        font-size: 62px;
+        line-height: 1.15;
+        color: var(--ink);
+        -webkit-text-stroke: 10px var(--stroke);
+        paint-order: stroke fill;
+      }
+      .w {
+        display: inline-block;
+      }
+      .red {
+        color: var(--alarm);
+      }
+      .chip {
+        display: inline-block;
+        font-family: "Poppins HF", sans-serif;
+        font-weight: 800;
+        font-size: 50px;
+        line-height: 1;
+        padding: 18px 30px 16px;
+        border-radius: 18px;
+        background: var(--accent);
+        color: #111;
+        box-shadow: 0 10px 0 rgba(0, 0, 0, 0.35);
+      }
+      .chip.dark {
+        background: #111;
+        color: #fff;
+      }
+      .chip.green {
+        background: var(--fresh);
+        color: #08231a;
+      }
+      .flash {
+        position: absolute;
+        inset: 0;
+        background: #fff;
+        z-index: 40;
+      }
+      .shade {
+        position: absolute;
+        inset: 0;
+        z-index: 30;
+        background: linear-gradient(180deg, rgba(0, 0, 0, 0.55) 0%, rgba(0, 0, 0, 0.25) 45%, rgba(0, 0, 0, 0.65) 100%);
+      }
+      .topfade {
+        position: absolute;
+        left: 0;
+        right: 0;
+        top: 0;
+        height: 900px;
+        z-index: 30;
+        background: linear-gradient(180deg, rgba(0, 0, 0, 0.5) 0%, rgba(0, 0, 0, 0) 100%);
+      }
+      /* before / after */
+      .panel {
+        position: absolute;
+        left: 0;
+        width: 1080px;
+        height: 960px;
+        overflow: hidden;
+      }
+      .panel img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+      .divider {
+        position: absolute;
+        left: 0;
+        top: 954px;
+        width: 1080px;
+        height: 12px;
+        background: var(--accent);
+        z-index: 35;
+        transform-origin: 0 50%;
+      }
+    </style>
+  </head>
+  <body>
+    <div
+      id="root"
+      data-composition-id="main"
+      data-start="0"
+      data-duration="17.9"
+      data-width="1080"
+      data-height="1920"
+    >
+      <!-- ================= FOOTAGE (lane 0) =================
+           One source file, cut into shots. data-media-start = source second,
+           data-playback-rate = speed. Removed: 0–1.6 (kept for "after"), 4.6–4.95,
+           5.65–7.1 (feet + unclear murmur), 11.3–12.4 (putting filter down),
+           18.2–22.8 (static hold). -->
+
+      <!-- 0.00 HOOK: felt filter, dirty side (source 16.9–18.2) -->
+      <div class="cam" id="cam-hook" style="z-index: 1">
+        <video id="v-hook" class="clip" src="assets/footage/servis-filter.mp4" style="left: -353px"
+          data-start="0" data-duration="1.3" data-media-start="16.9" data-volume="0.4"
+          data-has-audio="true" playsinline data-track-index="0"></video>
+      </div>
+
+      <!-- 1.30 CONTEXT: cigarette butts on the ground (source 1.6–4.6 @1.5x) -->
+      <div class="cam" id="cam-ctx" style="z-index: 2">
+        <video id="v-ctx" class="clip" src="assets/footage/servis-filter.mp4" style="left: -180px"
+          data-start="1.3" data-duration="2" data-media-start="1.6" data-playback-rate="1.5"
+          data-volume="0.4" data-has-audio="true" playsinline data-track-index="0"></video>
+      </div>
+
+      <!-- 3.30 THE UNIT (source 4.95–5.65) -->
+      <div class="cam" id="cam-unit" style="z-index: 3">
+        <video id="v-unit" class="clip" src="assets/footage/servis-filter.mp4" style="left: -137px"
+          data-start="3.3" data-duration="0.7" data-media-start="4.95" data-volume="0.4"
+          data-has-audio="true" playsinline data-track-index="0"></video>
+      </div>
+
+      <!-- 4.00 OPEN + PULL PRE-FILTER (source 7.1–11.3 @1.3x) -->
+      <div class="cam" id="cam-open" style="z-index: 4">
+        <video id="v-open" class="clip" src="assets/footage/servis-filter.mp4" style="left: -300px"
+          data-start="4" data-duration="3.23" data-media-start="7.1" data-playback-rate="1.3"
+          data-volume="0.4" data-has-audio="true" playsinline data-track-index="0"></video>
+      </div>
+
+      <!-- 7.23 FREEZE on the dirty pre-filter (still of source 11.25) -->
+      <div class="cam" id="cam-freeze" style="z-index: 5">
+        <img id="i-freeze" class="clip" src="assets/stills/src-11.25.jpg" alt="" style="left: -360px"
+          data-start="7.23" data-duration="1.3" data-track-index="0" />
+      </div>
+
+      <!-- 8.53 SECOND LAYER revealed (source 12.4–14.5 @1.4x) -->
+      <div class="cam" id="cam-layer" style="z-index: 6">
+        <video id="v-layer" class="clip" src="assets/footage/servis-filter.mp4" style="left: -180px"
+          data-start="8.53" data-duration="1.5" data-media-start="12.4" data-playback-rate="1.4"
+          data-volume="0.4" data-has-audio="true" playsinline data-track-index="0"></video>
+      </div>
+
+      <!-- 10.03 grab the felt filter (source 14.5–15.6 @1.6x) -->
+      <div class="cam" id="cam-grab" style="z-index: 7">
+        <video id="v-grab" class="clip" src="assets/footage/servis-filter.mp4" style="left: -252px"
+          data-start="10.03" data-duration="0.69" data-media-start="14.5" data-playback-rate="1.6"
+          data-volume="0.4" data-has-audio="true" playsinline data-track-index="0"></video>
+      </div>
+
+      <!-- 10.72 FLIP: the black side (source 15.6–16.9, real speed). Impact at 11.27 -->
+      <div class="cam" id="cam-flip" style="z-index: 8">
+        <video id="v-flip" class="clip" src="assets/footage/servis-filter.mp4" style="left: -200px"
+          data-start="10.72" data-duration="1.3" data-media-start="15.6" data-volume="0.4"
+          data-has-audio="true" playsinline data-track-index="0"></video>
+      </div>
+
+      <!-- 12.02 BEFORE / AFTER (pre-filter dirty vs washed) -->
+      <div id="ba" class="clip" data-start="12.02" data-duration="3" data-track-index="0"
+        style="position: absolute; inset: 0; z-index: 9; background: #000">
+        <div class="panel" id="ba-top" style="top: 0">
+          <img src="assets/stills/src-11.25.jpg" alt="" style="object-position: 80% 55%" />
+        </div>
+        <div class="panel" id="ba-bot" style="top: 960px">
+          <img src="assets/stills/src-0.35.jpg" alt="" style="object-position: 35% 45%" />
+        </div>
+        <div class="divider" id="ba-line"></div>
+      </div>
+
+      <!-- 15.02 END CARD over the laid-out felt filter (still of source 18.6) -->
+      <div class="cam" id="cam-end" style="z-index: 10">
+        <img id="i-end" class="clip" src="assets/stills/src-18.6.jpg" alt="" style="left: -340px"
+          data-start="15.02" data-duration="2.88" data-track-index="0" />
+      </div>
+      <div id="end-shade" class="shade clip" data-start="15.02" data-duration="2.88" data-track-index="1"
+        style="z-index: 11"></div>
+
+      <!-- white flash for the freeze-frame "shutter" -->
+      <div id="fx-flash" class="flash clip" data-start="7.23" data-duration="0.2" data-track-index="1"></div>
+
+      <!-- ================= TEXT / MOTION GRAPHICS (lane 1) ================= -->
+
+      <!-- HOOK: already on screen at frame 0 (it is the thumbnail) -->
+      <div id="t-hook" class="txt clip" data-start="0" data-duration="1.3" data-track-index="1"
+        data-layout-allow-overlap style="top: 330px">
+        <div id="t-hook-in">
+          <span class="chip dark" style="font-size: 40px; margin-bottom: 18px">SERVIS PURIFIER</span>
+          <span class="big" data-var-text="hook1">FILTER DAH</span>
+          <span class="big red" data-var-text="hook2">JADI HITAM 😳</span>
+        </div>
+      </div>
+
+      <div id="t-ctx" class="txt clip" data-start="1.42" data-duration="1.88" data-track-index="1"
+        style="top: 330px">
+        <span class="mid" id="t-ctx-line" data-var-text="ctx">Purifier ni duduk kawasan macam ni…</span>
+      </div>
+      <div id="t-butts" class="txt clip" data-start="2.05" data-duration="1.25" data-track-index="2"
+        style="top: 1040px">
+        <span class="chip" id="t-butts-chip">⚠️ PUNTUNG ROKOK</span>
+      </div>
+
+      <div id="t-open" class="txt clip" data-start="3.42" data-duration="1.4" data-track-index="1"
+        style="top: 340px">
+        <span class="chip" id="t-open-chip" style="font-size: 58px">JOM BUKA 🔧</span>
+      </div>
+
+      <div id="t-pre" class="txt clip" data-start="5.77" data-duration="1.46" data-track-index="1"
+        style="top: 330px">
+        <span class="chip dark" id="t-pre-chip">LAPISAN 1 · PRE-FILTER</span>
+      </div>
+
+      <div id="t-freeze" class="txt clip" data-start="7.35" data-duration="1.18" data-track-index="1"
+        style="top: 340px">
+        <span class="big"><span class="w">HABUK</span> <span class="w">+</span> <span class="w red">ASAP</span></span>
+      </div>
+      <!-- circle marker on the dirtiest grid square of the freeze -->
+      <svg id="t-ring" class="clip" data-start="7.5" data-duration="1.03" data-track-index="2"
+        width="1080" height="1920" viewBox="0 0 1080 1920"
+        style="position: absolute; left: 0; top: 0; z-index: 45" data-layout-ignore>
+        <ellipse id="t-ring-path" cx="640" cy="1080" rx="230" ry="170" fill="none"
+          stroke="#ffd60a" stroke-width="14" stroke-linecap="round" />
+      </svg>
+
+      <div id="t-layer" class="txt clip" data-start="8.65" data-duration="1.38" data-track-index="1"
+        style="top: 330px">
+        <span class="mid"><span class="w">Bawah</span> <span class="w">dia</span> <span class="w">ada</span> <span class="w">lagi…</span> <span class="w">👀</span></span>
+      </div>
+
+      <div id="t-slam" class="txt clip" data-start="11.27" data-duration="0.75" data-track-index="1"
+        style="top: 380px">
+        <span class="big red" id="t-slam-in" style="font-size: 170px">HITAM LEGAM</span>
+      </div>
+
+      <div id="t-before" class="txt clip" data-start="12.12" data-duration="2.9" data-track-index="1"
+        style="top: 300px">
+        <span class="chip" id="t-before-chip" style="background: var(--alarm); color: #fff">SEBELUM</span>
+      </div>
+      <div id="t-after" class="txt clip" data-start="12.75" data-duration="2.27" data-track-index="2"
+        style="top: 1000px">
+        <span class="chip green" id="t-after-chip">LEPAS CUCI ✨</span>
+      </div>
+
+      <div id="t-end" class="txt clip" data-start="15.12" data-duration="2.78" data-track-index="1"
+        style="top: 520px">
+        <span class="mid" style="font-size: 76px" data-var-text="cta">Bila last servis purifier korang? 🤔</span>
+      </div>
+      <div id="t-cta" class="txt clip" data-start="15.55" data-duration="2.35" data-track-index="2"
+        style="top: 900px">
+        <span class="chip" id="t-cta-chip" style="font-size: 50px" data-var-text="cta_chip">Komen “SERVIS” 👇</span>
+        <span class="mid" style="font-size: 44px; margin-top: 26px; -webkit-text-stroke: 8px #0b0b0b" data-var-text="handle">@aliffcowayfx</span>
+      </div>
+
+      <!-- ================= SOUND (lane 3 = SFX, lane 4 = ambience) =================
+           Original footage audio stays on each <video> at 0.4 (wind/handling).
+           Effects are synthesised by tools/make_sfx.py. -->
+      <audio id="sfx-impact-1" src="assets/sfx/impact.wav" data-duration="1.1" data-start="0" data-volume="0.85" data-track-index="3"></audio>
+      <audio id="sfx-whoosh-1" src="assets/sfx/whoosh-a.wav" data-duration="0.45" data-start="1.27" data-volume="0.7" data-track-index="3"></audio>
+      <audio id="sfx-pop-1" src="assets/sfx/pop.wav" data-duration="0.16" data-start="2.06" data-volume="0.7" data-track-index="3"></audio>
+      <audio id="sfx-whoosh-2" src="assets/sfx/whoosh-b.wav" data-duration="0.38" data-start="3.27" data-volume="0.6" data-track-index="3"></audio>
+      <audio id="sfx-pop-2" src="assets/sfx/pop.wav" data-duration="0.16" data-start="3.43" data-volume="0.6" data-track-index="4"></audio>
+      <audio id="sfx-pop-3" src="assets/sfx/pop.wav" data-duration="0.16" data-start="5.78" data-volume="0.6" data-track-index="3"></audio>
+      <audio id="sfx-thud-1" src="assets/sfx/thud.wav" data-duration="0.35" data-start="6.6" data-volume="0.7" data-track-index="3"></audio>
+      <audio id="sfx-shutter" src="assets/sfx/shutter.wav" data-duration="0.32" data-start="7.24" data-volume="0.8" data-track-index="3"></audio>
+      <audio id="sfx-pop-4" src="assets/sfx/pop.wav" data-duration="0.16" data-start="7.52" data-volume="0.55" data-track-index="4"></audio>
+      <audio id="sfx-whoosh-3" src="assets/sfx/whoosh-c.wav" data-duration="0.55" data-start="8.5" data-volume="0.6" data-track-index="3"></audio>
+      <audio id="sfx-riser" src="assets/sfx/riser.wav" data-duration="0.9" data-start="10.37" data-volume="0.55" data-track-index="3"></audio>
+      <audio id="sfx-impact-2" src="assets/sfx/impact.wav" data-duration="1.1" data-start="11.28" data-volume="1" data-track-index="4"></audio>
+      <audio id="sfx-whoosh-4" src="assets/sfx/whoosh-b.wav" data-duration="0.38" data-start="12" data-volume="0.6" data-track-index="3"></audio>
+      <audio id="sfx-sparkle" src="assets/sfx/sparkle.wav" data-duration="1.2" data-start="12.75" data-volume="0.6" data-track-index="3"></audio>
+      <audio id="sfx-whoosh-5" src="assets/sfx/whoosh-a.wav" data-duration="0.45" data-start="15" data-volume="0.6" data-track-index="3"></audio>
+      <audio id="sfx-pop-5" src="assets/sfx/pop.wav" data-duration="0.16" data-start="15.56" data-volume="0.6" data-track-index="4"></audio>
+      <!-- room tone under the stills so the sound never drops out -->
+      <audio id="amb-freeze" src="assets/footage/servis-filter.mp4" data-start="7.23" data-duration="1.3"
+        data-media-start="19.5" data-volume="0.3" data-fade-in="0.05" data-fade-out="0.1" data-track-index="5"></audio>
+      <audio id="amb-end" src="assets/footage/servis-filter.mp4" data-start="12.02" data-duration="5.8"
+        data-media-start="17.0" data-volume="0.3" data-fade-in="0.05" data-fade-out="0.8" data-track-index="5"></audio>
+    </div>
+
+    <script>
+      const tl = gsap.timeline({ paused: true });
+
+      // ---- HOOK (frame 0 is the thumbnail: text already readable) ----
+      tl.fromTo("#cam-hook", { scale: 1.16 }, { scale: 1.03, duration: 0.45, ease: "expo.out" }, 0);
+      tl.fromTo("#t-hook-in", { scale: 1.12 }, { scale: 1, duration: 0.3, ease: "expo.out" }, 0);
+      tl.to("#t-hook-in", { opacity: 0, filter: "blur(8px)", duration: 0.14, ease: "power2.in" }, 1.15);
+
+      // ---- CONTEXT ----
+      tl.fromTo("#cam-ctx", { scale: 1.08 }, { scale: 1, duration: 0.35, ease: "power4.out" }, 1.3);
+      tl.fromTo("#t-ctx-line", { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.18, ease: "power4.out" }, 1.42);
+      tl.fromTo("#t-butts-chip", { scale: 0, rotation: -8 }, { scale: 1, rotation: -3, duration: 0.35, ease: "back.out(1.8)" }, 2.05);
+      tl.to(["#t-ctx-line", "#t-butts-chip"], { opacity: 0, duration: 0.12 }, 3.16);
+
+      // ---- OPEN ----
+      tl.fromTo("#t-open-chip", { scale: 0.4, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.32, ease: "back.out(1.6)" }, 3.42);
+      tl.to("#t-open-chip", { opacity: 0, y: -20, duration: 0.15, ease: "power2.in" }, 4.65);
+      tl.fromTo("#t-pre-chip", { x: -420, opacity: 0 }, { x: 0, opacity: 1, duration: 0.4, ease: "expo.out" }, 5.77);
+      tl.to("#t-pre-chip", { opacity: 0, duration: 0.12 }, 7.1);
+
+      // ---- FREEZE ----
+      tl.fromTo("#fx-flash", { opacity: 0.85 }, { opacity: 0, duration: 0.18, ease: "power2.out" }, 7.23);
+      tl.fromTo("#cam-freeze", { scale: 1 }, { scale: 1.1, duration: 0.35, ease: "power4.out" }, 7.23);
+      tl.fromTo("#t-freeze .w", { scale: 0.3, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.22, ease: "back.out(2)", stagger: 0.08 }, 7.35);
+      tl.fromTo("#t-ring-path", { strokeDasharray: 1300, strokeDashoffset: 1300 }, { strokeDashoffset: 0, duration: 0.35, ease: "power2.out" }, 7.5);
+
+      // ---- SECOND LAYER ----
+      tl.fromTo("#cam-layer", { scale: 1.08 }, { scale: 1, duration: 0.35, ease: "power4.out" }, 8.53);
+      tl.fromTo("#t-layer .w", { opacity: 0, filter: "blur(6px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.13, stagger: 0.08 }, 8.65);
+      tl.to("#t-layer .w", { opacity: 0, duration: 0.12 }, 9.9);
+
+      // ---- FLIP + IMPACT (11.27) ----
+      tl.fromTo("#cam-flip", { scale: 1 }, { scale: 1.14, duration: 0.12, ease: "power4.out" }, 11.27);
+      // short decaying shake, fixed keyframes (deterministic)
+      [16, -13, 10, -7, 4, 0].forEach((x, i) => tl.to("#cam-flip", { x, y: -x * 0.5, duration: 0.05, ease: "none" }, 11.27 + i * 0.05));
+      tl.fromTo("#t-slam-in", { scale: 2.2, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.18, ease: "power4.out" }, 11.27);
+
+      // ---- BEFORE / AFTER ----
+      tl.fromTo("#ba-top", { x: -1080 }, { x: 0, duration: 0.35, ease: "expo.out" }, 12.02);
+      tl.fromTo("#ba-line", { scaleX: 0 }, { scaleX: 1, duration: 0.3, ease: "power3.out" }, 12.3);
+      tl.fromTo("#ba-bot", { clipPath: "inset(0% 100% 0% 0%)" }, { clipPath: "inset(0% 0% 0% 0%)", duration: 0.5, ease: "power2.inOut" }, 12.65);
+      tl.fromTo("#t-before-chip", { scale: 0 }, { scale: 1, duration: 0.3, ease: "back.out(1.8)" }, 12.12);
+      tl.fromTo("#t-after-chip", { scale: 0 }, { scale: 1, duration: 0.3, ease: "back.out(1.8)" }, 12.9);
+
+      // ---- END CARD ----
+      tl.fromTo("#cam-end", { scale: 1.08 }, { scale: 1, duration: 0.5, ease: "power4.out" }, 15.02);
+      tl.fromTo("#t-end .mid", { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.2, ease: "power4.out" }, 15.12);
+      tl.fromTo("#t-cta-chip", { scale: 0, rotation: 6 }, { scale: 1, rotation: 0, duration: 0.35, ease: "back.out(1.8)" }, 15.55);
+
+      window.__timelines = window.__timelines || {};
+      window.__timelines["main"] = tl;
+    </script>
+  </body>
+</html>
