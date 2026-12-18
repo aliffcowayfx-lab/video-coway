@@ -47,7 +47,7 @@
   </div>
   <script>
     (function () {
-      const B = { c1: 0.0, a1: 0.25, c2: 0.15, a2: 1.45, exit: 4.32 };
+      const B = { c1: 0.0, a1: 0.25, c2: 0.15, a2: 1.2, exit: 2.72 };
       const tl = gsap.timeline({ paused: true });
       tl.fromTo("#pl-c1", { x: 260, opacity: 0, filter: "blur(12px)" }, { x: 0, opacity: 1, filter: "blur(0px)", duration: 0.5, ease: "expo.out" }, B.c1);
       tl.fromTo("#pl-a1", { scale: 0, transformOrigin: "0% 50%" }, { scale: 1, transformOrigin: "0% 50%", duration: 0.4, ease: "back.out(1.8)" }, B.a1);

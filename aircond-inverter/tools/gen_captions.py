@@ -32,7 +32,7 @@ def chunks(words):
         cur.append(w)
         nxt = words[i + 1] if i + 1 < len(words) else None
         txt = " ".join(x["w"] for x in cur)
-        if (nxt is None or w.get("br") or len(cur) >= MAX_WORDS or w["w"][-1] in ".,?:"
+        if (nxt is None or w.get("br") or len(cur) >= MAX_WORDS or w["w"][-1] in ".,?"
                 or nxt["s"] - w["e"] > 0.35 or len(txt) + 1 + len(nxt["w"]) > MAX_CHARS):
             out.append(cur)
             cur = []
@@ -55,13 +55,13 @@ def main():
         for wi, w in enumerate(g):
             wid = f"{cid}w{wi}"
             spans.append(f'<span id="{wid}" class="cw">{html.escape(w["w"].upper())}</span>')
-            tweens.append(f'tl.to("#{wid}", {{ color: "#ffd23f", scale: 1.06, duration: 0.08 }}, {w["s"]:.3f});')
+            tweens.append(f'tl.to("#{wid}", {{ color: "#ffd23f", scale: 1.06, duration: {min(0.08, (w["e"] - w["s"]) * 0.6):.3f} }}, {w["s"]:.3f});')
             if wi < len(g) - 1:
                 tweens.append(f'tl.to("#{wid}", {{ color: "#ffffff", scale: 1, duration: 0.1 }}, {w["e"]:.3f});')
         clips.append(
             f'      <div id="{cid}" class="clip cap" data-start="{s:.3f}" data-duration="{e - s:.3f}" data-track-index="0">'
             f'<div id="{cid}i" class="capi">{" ".join(spans)}</div></div>')
-        tweens.append(f'tl.fromTo("#{cid}i", {{ opacity: 0, y: 18 }}, {{ opacity: 1, y: 0, duration: 0.14, ease: "power3.out" }}, {s:.3f});')
+        tweens.append(f'tl.fromTo("#{cid}i", {{ opacity: 0, y: 18 }}, {{ opacity: 1, y: 0, duration: {min(0.14, (e - s) * 0.4):.3f}, ease: "power3.out" }}, {s:.3f});')
         tweens.append(f'tl.to("#{cid}i", {{ opacity: 0, duration: 0.06 }}, {e - 0.07:.3f});')
     doc = f"""<template>
   <style>

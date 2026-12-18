@@ -8,7 +8,7 @@ import numpy as np
 from scipy.signal import lfilter
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-SR, DUR = 44100, 48.0
+SR, DUR = 44100, 50.0
 N = int(SR * DUR)
 BEAT = 0.6
 BAR = 4 * BEAT
@@ -73,16 +73,16 @@ def main():
     out = np.zeros(N)
     # hook: held chord + a soft rise into the rooms
     for m in (57, 60, 64):
-        place(out, pad(hz(m), 3.9), 0.0, 0.09)
+        place(out, pad(hz(m), 4.8), 0.0, 0.09)
     t = tt(1.6)
     nz = lp(rng.standard_normal(len(t)), 3000) * (t / 1.6) ** 2
-    place(out, nz, 2.0, 0.05)
+    place(out, nz, 2.9, 0.05)
     # groove from 3.6 s
-    t0, k = 3.6, 0
-    while t0 + k * BAR < 46.0:
+    t0, k = 4.5, 0
+    while t0 + k * BAR < 47.5:
         st = t0 + k * BAR
         ch = CHORDS[k % 4]
-        bright = 27.4 <= st < 33.4
+        bright = 29.4 <= st < 36.0
         for m in ch:
             place(out, pad(hz(m), BAR + 0.5), st, 0.055)
         place(out, bass(hz(ch[0] - 12), BAR), st, 0.22)
@@ -98,8 +98,8 @@ def main():
         k += 1
     # end chord
     for m in (53, 60, 64, 69):
-        place(out, pad(hz(m), 2.6), 45.2, 0.07)
-        place(out, pluck(hz(m + 12), 2.0), 45.2, 0.1)
+        place(out, pad(hz(m), 2.6), 47.1, 0.07)
+        place(out, pluck(hz(m + 12), 2.0), 47.1, 0.1)
     out = lp(out, 7000)
     fade = np.ones(N)
     fade[-int(SR * 1.2):] = np.linspace(1, 0, int(SR * 1.2))

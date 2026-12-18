@@ -60,7 +60,7 @@
   </div>
   <script>
     (function () {
-      const B = { stabil: 0.3, senyap: 1.3, bars: 2.2, cut: 3.45, num: 3.9, exit: 5.72 };
+      const B = { stabil: 0.35, senyap: 1.4, bars: 2.7, cut: 3.6, num: 4.5, exit: 6.32 };
       const tl = gsap.timeline({ paused: true });
       tl.fromTo("#jm-c1", { opacity: 0, filter: "blur(8px)", scale: 1.15 }, { opacity: 1, filter: "blur(0px)", scale: 1, duration: 0.25, ease: "power4.out" }, B.stabil);
       tl.fromTo("#jm-c2", { opacity: 0, filter: "blur(8px)", scale: 1.15 }, { opacity: 1, filter: "blur(0px)", scale: 1, duration: 0.25, ease: "power4.out" }, B.senyap);

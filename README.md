@@ -30,3 +30,6 @@ matching `s_*` function in `video/render.py` (scene times are in `SCENES`).
 Preview one frame: `python3 video/render.py --still 30.9 frame.png`.
 
 Fonts: Anton and Poppins (SIL Open Font License, from Google Fonts).
+
+## Also in this repo
+- `aircond-inverter/`: "Aircond Inverter vs Non-Inverter", a 50-second animated explainer built with HyperFrames (see its README). Output: `output/aircond-inverter.mp4`.

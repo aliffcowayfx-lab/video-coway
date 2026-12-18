@@ -259,9 +259,9 @@
     (function () {
       // Beat times in seconds from the start of this scene (scene starts at 3.6 s in the film).
       const BEATS = {
-        roomsIn: 0, setTemp: 3.2, focusA: 4.7, twoModes: 7.6, on: 8.5, off: 9.3, graphsA: 9.8,
-        runA: [9.9, 16.6], swap: 16.75, tagB: 17.1, runB: [17.4, 23.4], laju: 18.8, perlahan: 21.0,
-        henti: 22.4, exit: 23.5,
+        roomsIn: 0, setTemp: 3.5, focusA: 5.0, twoModes: 7.9, on: 8.6, off: 9.82, graphsA: 10.45,
+        runA: [10.55, 17.35], swap: 17.4, tagB: 17.65, runB: [18.0, 24.5], laju: 19.74, perlahan: 22.43,
+        henti: 24.03, exit: 24.65,
       };
 
       // ---------- the two thermostats, simulated once (deterministic) ----------
@@ -279,9 +279,9 @@
             if (!on && t >= 26) on = true;
             target = on ? 1 : 0;
           } else {
-            const k = Math.min(1, Math.max(0, (u - 0.25) / 0.3));
+            const k = Math.min(1, Math.max(0, (u - 0.36) / 0.28));
             const e = k * k * (3 - 2 * k);
-            target = u < 0.25 ? 1 : 1 - 0.65 * e + (u > 0.55 ? 0.02 * Math.sin(u * 20) : 0);
+            target = u < 0.36 ? 1 : 1 - 0.65 * e + (u > 0.64 ? 0.02 * Math.sin(u * 20) : 0);
           }
           if (i > 0) {
             p += (target - p) * Math.min(1, du * 70);
@@ -353,7 +353,7 @@
           chip.style.background = s.ON[i] ? "#ff8a3d" : "#9fb3d1";
         } else {
           const z = $("B-zzz");
-          z.setAttribute("opacity", u > 0.33 ? "0.9" : "0");
+          z.setAttribute("opacity", u > 0.45 ? "0.9" : "0");
           z.setAttribute("transform", `translate(0 ${(-6 * Math.sin(u * 30)).toFixed(1)})`);
         }
       }

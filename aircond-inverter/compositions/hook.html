@@ -57,16 +57,16 @@
       // frame 0 already shows both names; they settle, then VS lands
       tl.fromTo("#hk-inv", { scale: 1.08 }, { scale: 1, duration: 0.6, ease: "expo.out" }, 0);
       tl.fromTo("#hk-non", { scale: 1.08 }, { scale: 1, duration: 0.6, ease: "expo.out" }, 0.05);
-      tl.fromTo("#hk-vs", { scale: 0, rotation: -25 }, { scale: 1, rotation: -6, duration: 0.5, ease: "back.out(2)" }, 0.55);
+      tl.fromTo("#hk-vs", { scale: 0, rotation: -25 }, { scale: 1, rotation: -6, duration: 0.5, ease: "back.out(2)" }, 1.2);
       tl.fromTo("#hk-ac", { y: 24 }, { y: 0, duration: 0.6, ease: "expo.out" }, 0);
       tl.fromTo("#hk-air", { opacity: 0.9 }, { opacity: 0.9, duration: 0.01 }, 0);
-      tl.fromTo(["#hk-a1", "#hk-a2", "#hk-a3", "#hk-a4"], { strokeDashoffset: 0 }, { strokeDashoffset: -230, duration: 3.3, ease: "none" }, 0);
+      tl.fromTo(["#hk-a1", "#hk-a2", "#hk-a3", "#hk-a4"], { strokeDashoffset: 0 }, { strokeDashoffset: -300, duration: 4.4, ease: "none" }, 0);
       // the question slams in on "apa beza"
       tl.fromTo("#hk-q", { scale: 2.2, opacity: 0, rotation: -3, filter: "blur(14px)" },
-        { scale: 1, opacity: 1, rotation: -3, filter: "blur(0px)", duration: 0.32, ease: "power4.out" }, 1.9);
-      tl.to("#hk-all", { keyframes: [{ x: -14, duration: 0.04 }, { x: 10, duration: 0.05 }, { x: -5, duration: 0.05 }, { x: 0, duration: 0.06 }] }, 1.95);
+        { scale: 1, opacity: 1, rotation: -3, filter: "blur(0px)", duration: 0.32, ease: "power4.out" }, 3.0);
+      tl.to("#hk-all", { keyframes: [{ x: -14, duration: 0.04 }, { x: 10, duration: 0.05 }, { x: -5, duration: 0.05 }, { x: 0, duration: 0.06 }] }, 3.05);
       // exit: whip up
-      tl.to("#hk-all", { y: -160, opacity: 0, filter: "blur(14px)", duration: 0.28, ease: "power3.in" }, 3.3);
+      tl.to("#hk-all", { y: -160, opacity: 0, filter: "blur(14px)", duration: 0.28, ease: "power3.in" }, 4.2);
       window.__timelines["hook"] = tl;
     })();
   </script>

@@ -47,7 +47,7 @@
   </div>
   <script>
     (function () {
-      const B = { axes: 0.15, mahal: 1.2, draw: [2.4, 4.9], cross: 3.92, save: 4.9, exit: 5.72 };
+      const B = { axes: 0.15, mahal: 1.0, draw: [2.6, 4.8], cross: 3.41, modal: 4.78, save: 4.8, exit: 5.47 };
       const tl = gsap.timeline({ paused: true });
       tl.fromTo("#ks-head", { opacity: 0, y: -20 }, { opacity: 1, y: 0, duration: 0.5, ease: "expo.out" }, 0);
       tl.fromTo("#ks-axes", { opacity: 0 }, { opacity: 1, duration: 0.3 }, B.axes);
@@ -57,10 +57,10 @@
       tl.fromTo(["#ks-li", "#ks-ln"], { opacity: 0, x: -20 }, { opacity: 1, x: 0, duration: 0.4, ease: "expo.out", stagger: 0.12 }, 0.45);
       tl.fromTo("#ks-mahal", { scale: 0, opacity: 0, transformOrigin: "20% 100%" }, { scale: 1, opacity: 1, transformOrigin: "20% 100%", duration: 0.35, ease: "back.out(2)" }, B.mahal);
       tl.to("#ks-mahal", { opacity: 0, y: -16, duration: 0.2, ease: "power3.in" }, B.draw[0] - 0.1);
-      tl.fromTo(["#ks-non", "#ks-inv"], { strokeDashoffset: 1 }, { strokeDashoffset: 0, duration: B.draw[1] - B.draw[0], ease: "power1.in" }, B.draw[0]);
+      tl.fromTo(["#ks-non", "#ks-inv"], { strokeDashoffset: 1 }, { strokeDashoffset: 0, duration: B.draw[1] - B.draw[0], ease: "none" }, B.draw[0]);
       tl.fromTo("#ks-x", { scale: 0, transformOrigin: "50% 50%" }, { scale: 1, transformOrigin: "50% 50%", duration: 0.3, ease: "back.out(3)" }, B.cross);
       tl.fromTo("#ks-ring", { scale: 0.5, opacity: 1, transformOrigin: "50% 50%" }, { scale: 4, opacity: 0, transformOrigin: "50% 50%", duration: 0.6, ease: "expo.out" }, B.cross);
-      tl.fromTo("#ks-modal", { scale: 0, opacity: 0, transformOrigin: "50% 100%" }, { scale: 1, opacity: 1, transformOrigin: "50% 100%", duration: 0.35, ease: "back.out(2)" }, B.cross + 0.05);
+      tl.fromTo("#ks-modal", { scale: 0, opacity: 0, transformOrigin: "50% 100%" }, { scale: 1, opacity: 1, transformOrigin: "50% 100%", duration: 0.35, ease: "back.out(2)" }, B.modal);
       tl.fromTo("#ks-save", { opacity: 0 }, { opacity: 0.22, duration: 0.4, ease: "power2.out" }, B.save);
       tl.fromTo("#ks-save-t", { opacity: 0, scale: 1.4, transformOrigin: "50% 50%" }, { opacity: 1, scale: 1, transformOrigin: "50% 50%", duration: 0.3, ease: "power4.out" }, B.save + 0.1);
       tl.to("#ks-all", { y: -140, opacity: 0, filter: "blur(14px)", duration: 0.28, ease: "power3.in" }, B.exit);
