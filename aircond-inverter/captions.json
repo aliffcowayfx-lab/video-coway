@@ -1,0 +1,30 @@
+{
+  "note": "Draft timings from the script. When the voice is recorded, these become the transcript's word times.",
+  "lines": [
+    {"s": 0.15, "e": 1.85, "t": "Aircond inverter dengan non-inverter..."},
+    {"s": 1.9,  "e": 3.4,  "t": "apa beza sebenarnya?"},
+    {"s": 3.7,  "e": 5.6,  "t": "Bayangkan dua bilik yang sama."},
+    {"s": 5.7,  "e": 8.2,  "t": "Aircond sama, set 24 darjah."},
+    {"s": 8.5,  "e": 10.2, "t": "Bilik atas: non-inverter."},
+    {"s": 10.3, "e": 11.9, "t": "Kompresor dia ada dua mod je:"},
+    {"s": 11.95,"e": 13.3, "t": "hidup penuh, atau mati."},
+    {"s": 13.5, "e": 15.0, "t": "Dah sejuk, dia mati."},
+    {"s": 15.1, "e": 16.8, "t": "Panas balik, dia hidup semula"},
+    {"s": 16.85,"e": 18.3, "t": "guna kuasa penuh."},
+    {"s": 18.4, "e": 20.2, "t": "Ulang sepanjang malam."},
+    {"s": 20.5, "e": 22.0, "t": "Bilik bawah: inverter."},
+    {"s": 22.1, "e": 24.2, "t": "Mula-mula dia laju, cepat sejuk."},
+    {"s": 24.3, "e": 25.8, "t": "Lepas tu dia perlahan..."},
+    {"s": 25.85,"e": 27.2, "t": "tapi tak berhenti."},
+    {"s": 27.5, "e": 29.4, "t": "Suhu stabil, lebih senyap,"},
+    {"s": 29.5, "e": 30.9, "t": "dan elektrik boleh jimat"},
+    {"s": 30.95,"e": 33.2, "t": "sampai 30 hingga 50 peratus."},
+    {"s": 33.5, "e": 35.6, "t": "Inverter mahal sikit masa beli."},
+    {"s": 35.7, "e": 37.4, "t": "Tapi kalau pasang tiap malam,"},
+    {"s": 37.45,"e": 39.2, "t": "bil yang bayar balik."},
+    {"s": 39.5, "e": 40.6, "t": "Jarang guna?"},
+    {"s": 40.7, "e": 43.0, "t": "Non-inverter pun dah cukup."},
+    {"s": 44.1, "e": 45.3, "t": "Simpan video ni,"},
+    {"s": 45.35,"e": 47.6, "t": "share dengan kawan yang nak beli aircond."}
+  ]
+}

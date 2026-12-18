@@ -1,0 +1,61 @@
+<template>
+  <style>
+    @font-face { font-family: "Anton"; src: url("assets/fonts/Anton-Regular.ttf"); }
+    @font-face { font-family: "PoppinsHF"; src: url("assets/fonts/Poppins-Black.ttf"); font-weight: 900; }
+    #root { position: absolute; inset: 0; overflow: hidden; }
+    #pl-all { position: absolute; inset: 0; }
+    #root .pl-card {
+      position: absolute; left: 104px; width: 800px; height: 330px; border-radius: 32px;
+      background: #0d1830; border: 2px solid rgba(255, 255, 255, 0.08);
+    }
+    #pl-c1 { top: 340px; }
+    #pl-c2 { top: 720px; }
+    #root .pl-ico { position: absolute; left: 44px; top: 44px; }
+    #root .pl-q {
+      position: absolute; left: 170px; top: 52px; font-family: "PoppinsHF", sans-serif; font-weight: 900;
+      font-size: 46px; line-height: 1.15; color: #ffffff; white-space: nowrap;
+    }
+    #root .pl-ans {
+      position: absolute; left: 44px; top: 184px; height: 104px; padding: 0 34px; border-radius: 22px;
+      display: flex; align-items: center; font-family: "Anton", sans-serif; font-size: 70px; line-height: 1;
+      color: #07101f; white-space: nowrap;
+    }
+    #pl-a1 { background: #2ee6a6; }
+    #pl-a2 { background: #ff8a3d; }
+  </style>
+  <div id="root" data-composition-id="pilih" data-width="1080" data-height="1920">
+    <div id="pl-all">
+      <div id="pl-c1" class="pl-card">
+        <svg class="pl-ico" width="100" height="100" viewBox="0 0 100 100">
+          <circle cx="50" cy="50" r="36" fill="#ffe9a8" /><circle cx="68" cy="36" r="32" fill="#0d1830" />
+        </svg>
+        <div class="pl-q">Pasang lama,<br />tiap malam?</div>
+        <div id="pl-a1" class="pl-ans">INVERTER</div>
+      </div>
+      <div id="pl-c2" class="pl-card">
+        <svg class="pl-ico" width="100" height="100" viewBox="0 0 100 100">
+          <rect x="12" y="20" width="76" height="68" rx="12" fill="none" stroke="#9fb3d1" stroke-width="7" />
+          <line x1="12" y1="40" x2="88" y2="40" stroke="#9fb3d1" stroke-width="7" />
+          <line x1="32" y1="10" x2="32" y2="28" stroke="#9fb3d1" stroke-width="7" stroke-linecap="round" />
+          <line x1="68" y1="10" x2="68" y2="28" stroke="#9fb3d1" stroke-width="7" stroke-linecap="round" />
+          <circle cx="50" cy="64" r="8" fill="#ff8a3d" />
+        </svg>
+        <div class="pl-q">Jarang guna?</div>
+        <div id="pl-a2" class="pl-ans">NON-INVERTER PUN OK</div>
+      </div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const B = { c1: 0.0, a1: 0.25, c2: 0.15, a2: 1.45, exit: 4.32 };
+      const tl = gsap.timeline({ paused: true });
+      tl.fromTo("#pl-c1", { x: 260, opacity: 0, filter: "blur(12px)" }, { x: 0, opacity: 1, filter: "blur(0px)", duration: 0.5, ease: "expo.out" }, B.c1);
+      tl.fromTo("#pl-a1", { scale: 0, transformOrigin: "0% 50%" }, { scale: 1, transformOrigin: "0% 50%", duration: 0.4, ease: "back.out(1.8)" }, B.a1);
+      tl.fromTo("#pl-c2", { x: 260, opacity: 0, filter: "blur(12px)" }, { x: 0, opacity: 1, filter: "blur(0px)", duration: 0.5, ease: "expo.out" }, B.c2);
+      tl.fromTo("#pl-a2", { scale: 0, transformOrigin: "0% 50%" }, { scale: 1, transformOrigin: "0% 50%", duration: 0.4, ease: "back.out(1.8)" }, B.a2);
+      tl.to("#pl-c1", { opacity: 0.45, duration: 0.3 }, B.a2 - 0.05);
+      tl.to("#pl-all", { scale: 0.9, opacity: 0, filter: "blur(14px)", duration: 0.28, ease: "power3.in" }, B.exit);
+      window.__timelines["pilih"] = tl;
+    })();
+  </script>
+</template>

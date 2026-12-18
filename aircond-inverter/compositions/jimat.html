@@ -1,0 +1,81 @@
+<template>
+  <style>
+    @font-face { font-family: "Anton"; src: url("assets/fonts/Anton-Regular.ttf"); }
+    @font-face { font-family: "PoppinsHF"; src: url("assets/fonts/Poppins-Black.ttf"); font-weight: 900; }
+    @font-face { font-family: "PoppinsHF"; src: url("assets/fonts/Poppins-Bold.ttf"); font-weight: 700; }
+    #root { position: absolute; inset: 0; overflow: hidden; }
+    #jm-all { position: absolute; inset: 0; }
+    #root .jm-row { position: absolute; left: 0; width: 1008px; display: flex; justify-content: center; }
+    #root .jm-chk {
+      display: flex; align-items: center; gap: 18px; font-family: "PoppinsHF", sans-serif; font-weight: 900;
+      font-size: 54px; color: #ffffff; white-space: nowrap; line-height: 1;
+    }
+    #jm-r1 { top: 318px; }
+    #jm-r2 { top: 404px; }
+    #root .jm-lab { position: absolute; left: 124px; font-family: "PoppinsHF", sans-serif; font-weight: 900; font-size: 34px; line-height: 1; white-space: nowrap; }
+    #jm-l1 { top: 512px; color: #ff8a3d; }
+    #jm-l2 { top: 642px; color: #2ee6a6; }
+    #root .jm-bar { position: absolute; left: 124px; width: 760px; height: 64px; }
+    #jm-b1 { top: 556px; }
+    #jm-b2 { top: 686px; }
+    #jm-b1 .fill { position: absolute; inset: 0; border-radius: 16px; background: #ff8a3d; }
+    #jm-ghost { position: absolute; left: 456px; top: 0; width: 304px; height: 64px; border-radius: 0 16px 16px 0;
+      border: 4px dashed rgba(46, 230, 166, 0.6); }
+    #jm-keep { position: absolute; left: 0; top: 0; width: 456px; height: 64px; border-radius: 16px 0 0 16px; background: #2ee6a6; }
+    #jm-cut { position: absolute; left: 456px; top: 0; width: 304px; height: 64px; border-radius: 0 16px 16px 0; background: #2ee6a6; }
+    #jm-upto { top: 784px; }
+    #jm-upto div { font-family: "PoppinsHF", sans-serif; font-weight: 900; font-size: 40px; color: #ffffff; line-height: 1; opacity: 0.85; }
+    #jm-num-row { top: 832px; }
+    #jm-num {
+      font-family: "Anton", sans-serif; font-size: 210px; line-height: 1; color: #2ee6a6; white-space: nowrap;
+      paint-order: stroke fill; -webkit-text-stroke: 12px #07101f;
+    }
+    #jm-sub-row { top: 1042px; }
+    #jm-sub { font-family: "PoppinsHF", sans-serif; font-weight: 900; font-size: 52px; line-height: 1; color: #ffd23f; white-space: nowrap; }
+    #jm-note-row { top: 1108px; }
+    #jm-note { font-family: "PoppinsHF", sans-serif; font-weight: 700; font-size: 28px; line-height: 1; color: #9fb3d1; white-space: nowrap; }
+  </style>
+  <div id="root" data-composition-id="jimat" data-width="1080" data-height="1920">
+    <div id="jm-all">
+      <div id="jm-r1" class="jm-row"><div id="jm-c1" class="jm-chk">
+        <svg width="62" height="62" viewBox="0 0 62 62"><rect width="62" height="62" rx="16" fill="#2ee6a6" /><path d="M16 32 L27 43 L47 21" fill="none" stroke="#07101f" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" /></svg>
+        SUHU STABIL</div></div>
+      <div id="jm-r2" class="jm-row"><div id="jm-c2" class="jm-chk">
+        <svg width="62" height="62" viewBox="0 0 62 62"><rect width="62" height="62" rx="16" fill="#2ee6a6" /><path d="M16 32 L27 43 L47 21" fill="none" stroke="#07101f" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" /></svg>
+        LEBIH SENYAP</div></div>
+
+      <div id="jm-l1" class="jm-lab">NON-INVERTER</div>
+      <div id="jm-b1" class="jm-bar"><div class="fill" id="jm-f1"></div></div>
+      <div id="jm-l2" class="jm-lab">INVERTER</div>
+      <div id="jm-b2" class="jm-bar">
+        <div id="jm-ghost"></div>
+        <div id="jm-grow"><div id="jm-keep"></div><div id="jm-cut"></div></div>
+      </div>
+
+      <div id="jm-upto" class="jm-row"><div id="jm-upto-t">JIMAT ELEKTRIK SEHINGGA</div></div>
+      <div id="jm-num-row" class="jm-row"><div id="jm-num">30–50%</div></div>
+      <div id="jm-sub-row" class="jm-row"><div id="jm-sub">BIL LEBIH RENDAH*</div></div>
+      <div id="jm-note-row" class="jm-row"><div id="jm-note">*Anggaran. Bergantung pada saiz bilik &amp; cara guna.</div></div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const B = { stabil: 0.3, senyap: 1.3, bars: 2.2, cut: 3.45, num: 3.9, exit: 5.72 };
+      const tl = gsap.timeline({ paused: true });
+      tl.fromTo("#jm-c1", { opacity: 0, filter: "blur(8px)", scale: 1.15 }, { opacity: 1, filter: "blur(0px)", scale: 1, duration: 0.25, ease: "power4.out" }, B.stabil);
+      tl.fromTo("#jm-c2", { opacity: 0, filter: "blur(8px)", scale: 1.15 }, { opacity: 1, filter: "blur(0px)", scale: 1, duration: 0.25, ease: "power4.out" }, B.senyap);
+      tl.fromTo(["#jm-l1", "#jm-l2"], { opacity: 0, x: -30 }, { opacity: 1, x: 0, duration: 0.4, ease: "expo.out", stagger: 0.08 }, B.bars);
+      tl.fromTo("#jm-f1", { scaleX: 0, transformOrigin: "0% 50%" }, { scaleX: 1, transformOrigin: "0% 50%", duration: 0.7, ease: "power3.out" }, B.bars + 0.1);
+      tl.fromTo("#jm-grow", { scaleX: 0, transformOrigin: "0% 50%" }, { scaleX: 1, transformOrigin: "0% 50%", duration: 0.7, ease: "power3.out" }, B.bars + 0.18);
+      tl.fromTo("#jm-ghost", { opacity: 0 }, { opacity: 1, duration: 0.2 }, B.cut);
+      tl.fromTo("#jm-cut", { y: 0, rotation: 0, opacity: 1 }, { y: 150, rotation: 14, opacity: 0, duration: 0.5, ease: "power3.in", immediateRender: false }, B.cut);
+      tl.fromTo("#jm-upto-t", { opacity: 0, filter: "blur(8px)" }, { opacity: 0.85, filter: "blur(0px)", duration: 0.2, ease: "power4.out" }, B.num - 0.3);
+      tl.fromTo("#jm-num", { scale: 2.4, opacity: 0, filter: "blur(16px)" }, { scale: 1, opacity: 1, filter: "blur(0px)", duration: 0.32, ease: "power4.out" }, B.num);
+      tl.to("#jm-all", { keyframes: [{ y: 10, duration: 0.04 }, { y: -7, duration: 0.05 }, { y: 3, duration: 0.05 }, { y: 0, duration: 0.06 }] }, B.num + 0.05);
+      tl.fromTo("#jm-sub", { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.4, ease: "expo.out" }, B.num + 0.45);
+      tl.fromTo("#jm-note", { opacity: 0 }, { opacity: 1, duration: 0.3 }, B.num - 0.3);
+      tl.to("#jm-all", { x: -140, opacity: 0, filter: "blur(14px)", duration: 0.28, ease: "power3.in" }, B.exit);
+      window.__timelines["jimat"] = tl;
+    })();
+  </script>
+</template>

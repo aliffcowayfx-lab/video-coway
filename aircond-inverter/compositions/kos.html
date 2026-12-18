@@ -1,0 +1,70 @@
+<template>
+  <style>
+    @font-face { font-family: "Anton"; src: url("assets/fonts/Anton-Regular.ttf"); }
+    @font-face { font-family: "PoppinsHF"; src: url("assets/fonts/Poppins-Black.ttf"); font-weight: 900; }
+    #root { position: absolute; inset: 0; overflow: hidden; }
+    #ks-all { position: absolute; inset: 0; }
+    #ks-svg { position: absolute; left: 64px; top: 330px; }
+  </style>
+  <div id="root" data-composition-id="kos" data-width="1080" data-height="1920">
+    <div id="ks-all">
+      <svg id="ks-svg" viewBox="0 0 880 760" width="880" height="760">
+        <g id="ks-head">
+          <text x="70" y="52" font-family="PoppinsHF" font-weight="900" font-size="40" fill="#ffffff">JUMLAH KOS</text>
+          <rect x="610" y="18" width="170" height="46" rx="12" fill="none" stroke="#9fb3d1" stroke-width="3" />
+          <text x="695" y="52" text-anchor="middle" font-family="PoppinsHF" font-weight="900" font-size="28" fill="#9fb3d1">ILUSTRASI</text>
+        </g>
+        <g id="ks-axes" stroke="#ffffff" stroke-opacity="0.35" stroke-width="4" stroke-linecap="round">
+          <line x1="90" y1="90" x2="90" y2="640" />
+          <line x1="90" y1="640" x2="800" y2="640" />
+        </g>
+        <g id="ks-ticks" font-family="PoppinsHF" font-weight="900" font-size="30" fill="#9fb3d1">
+          <text x="90" y="694" text-anchor="middle">BELI</text>
+          <text x="327" y="694" text-anchor="middle">1 THN</text>
+          <text x="563" y="694" text-anchor="middle">2 THN</text>
+          <text x="800" y="694" text-anchor="end">3 THN</text>
+        </g>
+        <polygon id="ks-save" points="351,382 800,110 800,300" fill="#2ee6a6" opacity="0.22" />
+        <text id="ks-save-t" x="715" y="250" text-anchor="middle" font-family="Anton" font-size="60" fill="#2ee6a6">JIMAT</text>
+        <path id="ks-non" d="M90 540 L800 110" pathLength="1" stroke-dasharray="1" fill="none" stroke="#ff8a3d" stroke-width="11" stroke-linecap="round" />
+        <path id="ks-inv" d="M90 430 L800 300" pathLength="1" stroke-dasharray="1" fill="none" stroke="#2ee6a6" stroke-width="11" stroke-linecap="round" />
+        <circle id="ks-dn" cx="90" cy="540" r="14" fill="#ff8a3d" />
+        <circle id="ks-di" cx="90" cy="430" r="14" fill="#2ee6a6" />
+        <text id="ks-ln" x="112" y="592" font-family="PoppinsHF" font-weight="900" font-size="34" fill="#ff8a3d">NON-INVERTER</text>
+        <text id="ks-li" x="112" y="392" font-family="PoppinsHF" font-weight="900" font-size="34" fill="#2ee6a6">INVERTER</text>
+        <g id="ks-mahal">
+          <rect x="104" y="284" width="270" height="56" rx="14" fill="#ffd23f" />
+          <text x="239" y="324" text-anchor="middle" font-family="Anton" font-size="38" fill="#07101f">MAHAL SIKIT</text>
+        </g>
+        <circle id="ks-ring" cx="351" cy="382" r="20" fill="none" stroke="#ffd23f" stroke-width="6" />
+        <circle id="ks-x" cx="351" cy="382" r="14" fill="#ffd23f" />
+        <g id="ks-modal">
+          <rect x="216" y="250" width="270" height="62" rx="14" fill="#ffd23f" />
+          <text x="351" y="294" text-anchor="middle" font-family="Anton" font-size="40" fill="#07101f">PULANG MODAL</text>
+        </g>
+      </svg>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const B = { axes: 0.15, mahal: 1.2, draw: [2.4, 4.9], cross: 3.92, save: 4.9, exit: 5.72 };
+      const tl = gsap.timeline({ paused: true });
+      tl.fromTo("#ks-head", { opacity: 0, y: -20 }, { opacity: 1, y: 0, duration: 0.5, ease: "expo.out" }, 0);
+      tl.fromTo("#ks-axes", { opacity: 0 }, { opacity: 1, duration: 0.3 }, B.axes);
+      tl.fromTo("#ks-ticks", { opacity: 0 }, { opacity: 1, duration: 0.3 }, B.axes + 0.1);
+      tl.fromTo("#ks-di", { scale: 0, transformOrigin: "50% 50%" }, { scale: 1, transformOrigin: "50% 50%", duration: 0.4, ease: "back.out(2.2)" }, 0.35);
+      tl.fromTo("#ks-dn", { scale: 0, transformOrigin: "50% 50%" }, { scale: 1, transformOrigin: "50% 50%", duration: 0.4, ease: "back.out(2.2)" }, 0.47);
+      tl.fromTo(["#ks-li", "#ks-ln"], { opacity: 0, x: -20 }, { opacity: 1, x: 0, duration: 0.4, ease: "expo.out", stagger: 0.12 }, 0.45);
+      tl.fromTo("#ks-mahal", { scale: 0, opacity: 0, transformOrigin: "20% 100%" }, { scale: 1, opacity: 1, transformOrigin: "20% 100%", duration: 0.35, ease: "back.out(2)" }, B.mahal);
+      tl.to("#ks-mahal", { opacity: 0, y: -16, duration: 0.2, ease: "power3.in" }, B.draw[0] - 0.1);
+      tl.fromTo(["#ks-non", "#ks-inv"], { strokeDashoffset: 1 }, { strokeDashoffset: 0, duration: B.draw[1] - B.draw[0], ease: "power1.in" }, B.draw[0]);
+      tl.fromTo("#ks-x", { scale: 0, transformOrigin: "50% 50%" }, { scale: 1, transformOrigin: "50% 50%", duration: 0.3, ease: "back.out(3)" }, B.cross);
+      tl.fromTo("#ks-ring", { scale: 0.5, opacity: 1, transformOrigin: "50% 50%" }, { scale: 4, opacity: 0, transformOrigin: "50% 50%", duration: 0.6, ease: "expo.out" }, B.cross);
+      tl.fromTo("#ks-modal", { scale: 0, opacity: 0, transformOrigin: "50% 100%" }, { scale: 1, opacity: 1, transformOrigin: "50% 100%", duration: 0.35, ease: "back.out(2)" }, B.cross + 0.05);
+      tl.fromTo("#ks-save", { opacity: 0 }, { opacity: 0.22, duration: 0.4, ease: "power2.out" }, B.save);
+      tl.fromTo("#ks-save-t", { opacity: 0, scale: 1.4, transformOrigin: "50% 50%" }, { opacity: 1, scale: 1, transformOrigin: "50% 50%", duration: 0.3, ease: "power4.out" }, B.save + 0.1);
+      tl.to("#ks-all", { y: -140, opacity: 0, filter: "blur(14px)", duration: 0.28, ease: "power3.in" }, B.exit);
+      window.__timelines["kos"] = tl;
+    })();
+  </script>
+</template>

@@ -1,0 +1,68 @@
+<template>
+  <style>
+    @font-face { font-family: "Anton"; src: url("assets/fonts/Anton-Regular.ttf"); }
+    @font-face { font-family: "PoppinsHF"; src: url("assets/fonts/Poppins-Black.ttf"); font-weight: 900; }
+    @font-face { font-family: "PoppinsHF"; src: url("assets/fonts/Poppins-Bold.ttf"); font-weight: 700; }
+    #root { position: absolute; inset: 0; overflow: hidden; }
+    #root .ct-row { position: absolute; left: 0; width: 1008px; display: flex; justify-content: center; }
+    #ct-r1 { top: 380px; }
+    #ct-save { display: flex; flex-direction: column; align-items: center; gap: 16px; }
+    #ct-save-t {
+      font-family: "Anton", sans-serif; font-size: 112px; line-height: 1; color: #ffd23f; white-space: nowrap;
+      paint-order: stroke fill; -webkit-text-stroke: 12px #07101f;
+    }
+    #ct-r2 { top: 712px; }
+    #ct-share {
+      display: flex; align-items: center; gap: 18px; padding: 18px 34px; border-radius: 999px; background: #ffffff;
+      font-family: "PoppinsHF", sans-serif; font-weight: 900; font-size: 46px; line-height: 1; color: #07101f; white-space: nowrap;
+    }
+    #ct-r3 { top: 818px; }
+    #ct-sub { font-family: "PoppinsHF", sans-serif; font-weight: 700; font-size: 38px; line-height: 1; color: #bfd3e8; white-space: nowrap; }
+    #ct-ac { position: absolute; left: 304px; top: 930px; width: 400px; height: 113px; }
+    #ct-air { position: absolute; left: 324px; top: 1036px; width: 360px; height: 90px; }
+  </style>
+  <div id="root" data-composition-id="cta" data-width="1080" data-height="1920">
+    <div id="ct-r1" class="ct-row"><div id="ct-save">
+      <svg id="ct-mark" width="120" height="150" viewBox="0 0 120 150">
+        <path d="M14 10 H106 V140 L60 108 L14 140 Z" fill="#ffd23f" stroke="#07101f" stroke-width="8" stroke-linejoin="round" />
+      </svg>
+      <div id="ct-save-t">SIMPAN VIDEO NI</div>
+    </div></div>
+    <div id="ct-r2" class="ct-row"><div id="ct-share">
+      <svg width="52" height="52" viewBox="0 0 52 52">
+        <path d="M30 8 L48 24 L30 40 V30 C 18 30, 10 34, 4 46 C 6 30, 14 20, 30 18 Z" fill="#07101f" />
+      </svg>
+      SHARE DENGAN KAWAN
+    </div></div>
+    <div id="ct-r3" class="ct-row"><div id="ct-sub">yang nak beli aircond</div></div>
+    <svg id="ct-ac" viewBox="0 0 600 170">
+      <rect x="0" y="0" width="600" height="150" rx="36" fill="#f4f7fb" />
+      <rect x="0" y="0" width="600" height="46" rx="23" fill="#ffffff" />
+      <rect x="40" y="112" width="520" height="18" rx="9" fill="#c4cfdd" />
+      <rect x="452" y="40" width="96" height="46" rx="10" fill="#0d1830" />
+      <text x="500" y="76" text-anchor="middle" font-family="Anton" font-size="34" fill="#3fd0ff" data-layout-ignore>24°</text>
+      <circle cx="420" cy="63" r="7" fill="#2ee6a6" />
+    </svg>
+    <svg id="ct-air" viewBox="0 0 360 90">
+      <g fill="none" stroke="#7fe3ff" stroke-width="7" stroke-linecap="round" stroke-dasharray="18 16">
+        <path id="ct-a1" d="M50 0 C 35 30, 70 55, 45 88" />
+        <path id="ct-a2" d="M180 0 C 165 30, 200 55, 175 88" />
+        <path id="ct-a3" d="M310 0 C 295 30, 330 55, 305 88" />
+      </g>
+    </svg>
+  </div>
+  <script>
+    (function () {
+      const B = { save: 0.1, share: 1.3, sub: 1.6 };
+      const tl = gsap.timeline({ paused: true });
+      tl.fromTo("#ct-mark", { y: -220, rotation: -12 }, { y: 0, rotation: 0, duration: 0.6, ease: "bounce.out" }, B.save);
+      tl.fromTo("#ct-save-t", { scale: 1.8, opacity: 0, filter: "blur(14px)" }, { scale: 1, opacity: 1, filter: "blur(0px)", duration: 0.3, ease: "power4.out" }, B.save + 0.15);
+      tl.fromTo("#ct-share", { scale: 0, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.45, ease: "back.out(1.8)" }, B.share);
+      tl.fromTo("#ct-sub", { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.4, ease: "expo.out" }, B.sub);
+      tl.fromTo("#ct-ac", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.6, ease: "expo.out" }, 0.5);
+      tl.fromTo("#ct-air", { opacity: 0 }, { opacity: 0.9, duration: 0.4 }, 0.8);
+      tl.fromTo(["#ct-a1", "#ct-a2", "#ct-a3"], { strokeDashoffset: 0 }, { strokeDashoffset: -160, duration: 3.2, ease: "none" }, 0.8);
+      window.__timelines["cta"] = tl;
+    })();
+  </script>
+</template>
