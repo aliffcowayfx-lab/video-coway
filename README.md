@@ -30,3 +30,12 @@ matching `s_*` function in `video/render.py` (scene times are in `SCENES`).
 Preview one frame: `python3 video/render.py --still 30.9 frame.png`.
 
 Fonts: Anton and Poppins (SIL Open Font License, from Google Fonts).
+
+# Animasi Peti Sejuk Coway Multi Door 551L
+A 28-second vertical animation of the four suggested temperature ranges, with on-screen text and
+synthesised music (no voiceover): `output/peti-sejuk-multidoor-551l.mp4`, cover `output/peti-sejuk-cover.jpg`.
+
+Rebuild with `./build_peti_sejuk.sh` (also needs the `libegl1` and `libgl1` system packages).
+Text, temperatures and colours are in `MODES` and the `s_*` scenes of `video/peti_sejuk.py`; sound is in
+`video/peti_sejuk_sound.py`. The fridge is an illustration, and the fish, meat, ice cream and ice are example
+foods. Check the ranges against Coway's 551L product page before advertising.
